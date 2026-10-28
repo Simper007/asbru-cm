@@ -141,7 +141,7 @@ sub _buildVarGUI {
 
     $w{help}->set_halign('GTK_ALIGN_END');
     $w{help}->set_label('');
-    $w{help}->set_tooltip_text('Open Online Help');
+    $w{help}->set_tooltip_text(_t('Open Online Help'));
     $w{help}->set_always_show_image(1);
     $w{help}->set_image(Gtk3::Image->new_from_icon_name('help-browser', 'button'));
 
@@ -202,7 +202,7 @@ sub _buildVar {
     $w{hbox} = Gtk3::HBox->new(0, 0);
 
     # Build label
-    $w{lbl1} = Gtk3::Label->new('Variable:');
+    $w{lbl1} = Gtk3::Label->new(_t('Variable:'));
     $w{hbox}->pack_start($w{lbl1}, 0, 1, 0);
 
     # Build entry
@@ -211,7 +211,7 @@ sub _buildVar {
     $w{var}->set_text($var);
 
     # Build label
-    $w{lbl2} = Gtk3::Label->new(' Value:');
+    $w{lbl2} = Gtk3::Label->new(_t(' Value:'));
     $w{hbox}->pack_start($w{lbl2}, 0, 1, 0);
 
     # Build entry

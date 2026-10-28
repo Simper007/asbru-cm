@@ -228,9 +228,9 @@ sub _trayMenu {
 
     push(@m, {label => 'Local Shell', logical_icon => 'home_action', stockicon => 'gtk-home', code => sub {$PACMain::FUNCS{_MAIN}{_GUI}{shellBtn}->clicked();}});
     push(@m, {separator => 1});
-    push(@m, {label => 'Clusters', stockicon => 'asbru-cluster-manager', submenu => _menuClusterConnections});
-    push(@m, {label => 'Favourites', stockicon => 'asbru-favourite-on', submenu => _menuFavouriteConnections});
-    push(@m, {label => 'Connect to', stockicon => 'asbru-group', submenu => _menuAvailableConnections($PACMain::FUNCS{_MAIN}{_GUI}{treeConnections}{data})});
+    push(@m, {label => _t('Clusters'), stockicon => 'asbru-cluster-manager', submenu => _menuClusterConnections});
+    push(@m, {label => _t('Favourites'), stockicon => 'asbru-favourite-on', submenu => _menuFavouriteConnections});
+    push(@m, {label => _t('Connect to'), stockicon => 'asbru-group', submenu => _menuAvailableConnections($PACMain::FUNCS{_MAIN}{_GUI}{treeConnections}{data})});
     push(@m, {separator => 1});
     push(@m, {label => 'Preferences...', logical_icon => 'preferences', stockicon => 'gtk-preferences', code => sub {$$self{_MAIN}{_CONFIG}->show();}});
     push(@m, {label => 'Clusters...', logical_icon => 'cluster', stockicon => 'gtk-justify-fill', code => sub {$$self{_MAIN}{_CLUSTER}->show();}});

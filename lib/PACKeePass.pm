@@ -175,7 +175,7 @@ sub getMasterPassword {
     my $mp = '';
 
     while (!$mp) {
-        $mp = _wEnterValue($parent, 'KeePass database', "Enter your MASTER password to unlock\nyour KeePass file '$$self{cfg}{'database'}'", '', 0, 'asbru-keepass');
+        $mp = _wEnterValue($parent, _t('KeePass database'), sprintf(_t("Enter your MASTER password to unlock\nyour KeePass file '%s'"), $$self{cfg}{'database'}), '', 0, 'asbru-keepass');
         # Test Master Password
         if ($mp) {
             $KPXC_MP = $mp;
@@ -183,7 +183,7 @@ sub getMasterPassword {
             if (!$flg && $msg !~ /ASBRUKeePassXCTEST/) {
                 $KPXC_MP='';
                 $mp = '';
-                _wMessage($parent,"<b>Error keepassxc-cli message</b>\n\n$msg");
+                _wMessage($parent, _t('<b>Error keepassxc-cli message</b>') . "\n\n$msg");
             }
         } else {
             last;
@@ -345,7 +345,7 @@ sub get_cfg {
     if ($$self{disable_keepassxc}) {
         # Avoid saving information that will not work
         if ($from_pref && $hash{use_keepass}) {
-            _wMessage($PACMain::FUNCS{_CONFIG}{_WINDOWCONFIG},"KeePassXC was disabled, information was incomplete");
+            _wMessage($PACMain::FUNCS{_CONFIG}{_WINDOWCONFIG},_t("KeePassXC was disabled, information was incomplete"));
         }
         $hash{use_keepass} = 0;
         $hash{database} = '';
@@ -408,7 +408,7 @@ sub listEntries {
     $w{window}{gui}{hbox}->set_border_width(0);
 
     # Create 1st label
-    $w{window}{gui}{lblsearch} = Gtk3::Label->new('Search database:');
+    $w{window}{gui}{lblsearch} = Gtk3::Label->new(_t('Search database:'));
     $w{window}{gui}{hbox}->pack_start($w{window}{gui}{lblsearch}, 0, 0, 5);
 
     # Search Entry
@@ -494,7 +494,7 @@ sub setRigthClickMenuEntry {
         $lbl = ucfirst($field);
 
         push(@$menu_items, {
-            label => "Add $lbl KeePassXC",
+            label => sprintf(_t('Add %s KeePassXC'), $lbl),
             tooltip => "KeePassXC $lbl",
             code => sub {
                 my $pos = $input->get_property('cursor_position');
@@ -967,7 +967,7 @@ sub _setCapabilities {
         # Invalid version number, user did not select a valid KeePassXC file
         $$self{kpxc_version} = '';
         $$self{cfg}{pathcli} = '';
-        _wMessage($PACMain::FUNCS{_CONFIG}{_WINDOWCONFIG},"<b>Error</b>\n\nFile is not a valid keepassxc-cli binary.");
+        _wMessage($PACMain::FUNCS{_CONFIG}{_WINDOWCONFIG},_t("<b>Error</b>\n\nFile is not a valid keepassxc-cli binary."));
     }
     if (!$$self{kpxc_version}) {
         if ($CLI eq 'keepassxc-cli') {

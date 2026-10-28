@@ -426,7 +426,7 @@ sub new {
             $CIPHER->salt(pack('Q',$SALT));
         }
         if ($pass ne $CIPHER->decrypt_hex($$self{_CFG}{'defaults'}{'gui password'})) {
-            _wMessage(undef, 'ERROR: Wrong password!!');
+            _wMessage(undef, _t('ERROR: Wrong password!!'));
             exit 0;
         }
     }
@@ -849,7 +849,7 @@ sub _initGUI {
     $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{groupAddBtn}, 1, 1, 0);
     $$self{_GUI}{groupAddBtn}->set('can-focus' => 0);
     $$self{_GUI}{groupAddBtn}->get_style_context()->add_class("button-cp");
-    $$self{_GUI}{groupAddBtn}->set_tooltip_text('Add a new group in the selected node');
+    $$self{_GUI}{groupAddBtn}->set_tooltip_text(_t('Add a new group in the selected node'));
 
     # Create "Add Connection" button (symbolic)
     $$self{_GUI}{connAddBtn} = create_button();
@@ -857,7 +857,7 @@ sub _initGUI {
     $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{connAddBtn}, 1, 1, 0);
     $$self{_GUI}{connAddBtn}->set('can-focus' => 0);
     $$self{_GUI}{connAddBtn}->get_style_context()->add_class("button-cp");
-    $$self{_GUI}{connAddBtn}->set_tooltip_text('Add a new connection in the selected node');
+    $$self{_GUI}{connAddBtn}->set_tooltip_text(_t('Add a new connection in the selected node'));
 
     # Create "Edit" button (symbolic)
     $$self{_GUI}{connEditBtn} = create_button();
@@ -865,7 +865,7 @@ sub _initGUI {
     $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{connEditBtn}, 1, 1, 0);
     $$self{_GUI}{connEditBtn}->set('can-focus' => 0);
     $$self{_GUI}{connEditBtn}->get_style_context()->add_class("button-cp");
-    $$self{_GUI}{connEditBtn}->set_tooltip_text('Edit the currently selected node');
+    $$self{_GUI}{connEditBtn}->set_tooltip_text(_t('Edit the currently selected node'));
 
     # Create "Rename" button (reuse edit symbolic if no direct icon)
     $$self{_GUI}{nodeRenBtn} = create_button();
@@ -873,7 +873,7 @@ sub _initGUI {
     $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{nodeRenBtn}, 1, 1, 0);
     $$self{_GUI}{nodeRenBtn}->set('can-focus' => 0);
     $$self{_GUI}{nodeRenBtn}->get_style_context()->add_class("button-cp");
-    $$self{_GUI}{nodeRenBtn}->set_tooltip_text('Rename the currently selected node');
+    $$self{_GUI}{nodeRenBtn}->set_tooltip_text(_t('Rename the currently selected node'));
 
     # Create "Delete" button (symbolic)
     $$self{_GUI}{nodeDelBtn} = create_button();
@@ -882,7 +882,7 @@ sub _initGUI {
     $$self{_GUI}{nodeDelBtn}->set('can-focus' => 0);
     $$self{_GUI}{nodeDelBtn}->get_style_context()->add_class("button-cp");
     $$self{_GUI}{nodeDelBtn}->set_sensitive(0);
-    $$self{_GUI}{nodeDelBtn}->set_tooltip_text('Delete the selected node(s)');
+    $$self{_GUI}{nodeDelBtn}->set_tooltip_text(_t('Delete the selected node(s)'));
 
     # Removed Compact layout decoration stripping to retain standard window controls
 
@@ -911,7 +911,7 @@ sub _initGUI {
     if ($$self{_CFG}{'defaults'}{'layout'} ne 'Compact') {
         $$self{_GUI}{nbTreeTab}->pack_start($$self{_GUI}{nbTreeTabLabel}, 0, 1, 0);
     }
-    $$self{_GUI}{nbTreeTab}->set_tooltip_text('Connection Tree');
+    $$self{_GUI}{nbTreeTab}->set_tooltip_text(_t('Connection Tree'));
     $$self{_GUI}{nbTreeTab}->show_all();
     $$self{_GUI}{nbTree}->append_page($$self{_GUI}{scroll1}, $$self{_GUI}{nbTreeTab});
     $$self{_GUI}{nbTree}->set_tab_reorderable($$self{_GUI}{scroll1}, 1);
@@ -997,7 +997,7 @@ sub _initGUI {
     if ($$self{_CFG}{'defaults'}{'layout'} ne 'Compact') {
         $$self{_GUI}{nbFavTab}->pack_start($$self{_GUI}{nbFavTabLabel}, 0, 1, 0);
     }
-    $$self{_GUI}{nbFavTab}->set_tooltip_text('Favourites');
+    $$self{_GUI}{nbFavTab}->set_tooltip_text(_t('Favourites'));
     $$self{_GUI}{nbFavTab}->show_all();
     $$self{_GUI}{nbTree}->append_page($$self{_GUI}{scroll2}, $$self{_GUI}{nbFavTab});
     $$self{_GUI}{nbTree}->set_tab_reorderable($$self{_GUI}{scroll2}, 1);
@@ -1046,7 +1046,7 @@ sub _initGUI {
     if ($$self{_CFG}{'defaults'}{'layout'} ne 'Compact') {
         $$self{_GUI}{nbHistTab}->pack_start($$self{_GUI}{nbHistTabLabel}, 0, 1, 0);
     }
-    $$self{_GUI}{nbHistTab}->set_tooltip_text('Connection History');
+    $$self{_GUI}{nbHistTab}->set_tooltip_text(_t('Connection History'));
     $$self{_GUI}{nbHistTab}->show_all();
     $$self{_GUI}{nbTree}->append_page($$self{_GUI}{scroll3}, $$self{_GUI}{nbHistTab});
     $$self{_GUI}{nbTree}->set_tab_reorderable($$self{_GUI}{scroll3}, 1);
@@ -1097,7 +1097,7 @@ sub _initGUI {
     if ($$self{_CFG}{'defaults'}{'layout'} ne 'Compact') {
         $$self{_GUI}{nbCluTab}->pack_start($$self{_GUI}{nbCluTabLabel}, 0, 1, 0);
     }
-    $$self{_GUI}{nbCluTab}->set_tooltip_text('Clusters');
+    $$self{_GUI}{nbCluTab}->set_tooltip_text(_t('Clusters'));
     $$self{_GUI}{nbCluTab}->show_all();
     $$self{_GUI}{vboxclu}->pack_start($$self{_GUI}{scrolledclu}, 1, 1, 0);
     $$self{_GUI}{nbTree}->append_page($$self{_GUI}{vboxclu}, $$self{_GUI}{nbCluTab});
@@ -1132,28 +1132,28 @@ sub _initGUI {
     $$self{_GUI}{hboxsearchstart}->pack_start($$self{_GUI}{connSearch}, 0, 1, 0);
     $$self{_GUI}{connSearch}->set_image(PACIcons::icon_image('search','gtk-find'));
     $$self{_GUI}{connSearch}->set('can-focus' => 0);
-    $$self{_GUI}{connSearch}->set_tooltip_text('Start interactive search for connections');
+    $$self{_GUI}{connSearch}->set_tooltip_text(_t('Start interactive search for connections'));
 
     # Create "Start" button
     $$self{_GUI}{connExecBtn} = create_button('Connect');
     $$self{_GUI}{hboxsearchstart}->pack_start($$self{_GUI}{connExecBtn}, 1, 1, 0);
     $$self{_GUI}{connExecBtn}->set_image(PACIcons::icon_image('connect','gtk-connect'));
     $$self{_GUI}{connExecBtn}->set('can-focus' => 0);
-    $$self{_GUI}{connExecBtn}->set_tooltip_text('Start selected terminals/groups');
+    $$self{_GUI}{connExecBtn}->set_tooltip_text(_t('Start selected terminals/groups'));
 
     # Create "Quick Connect" button
     $$self{_GUI}{connQuickBtn} = create_button();
     $$self{_GUI}{hboxsearchstart}->pack_start($$self{_GUI}{connQuickBtn}, 0, 1, 0);
     $$self{_GUI}{connQuickBtn}->set_image(PACIcons::icon_image('connect','asbru-quick-connect'));
     $$self{_GUI}{connQuickBtn}->set('can-focus' => 0);
-    $$self{_GUI}{connQuickBtn}->set_tooltip_text('Start a new connection, without saving it');
+    $$self{_GUI}{connQuickBtn}->set_tooltip_text(_t('Start a new connection, without saving it'));
 
     # Create "Favourite" button
     $$self{_GUI}{connFavourite} = create_toggle_button();
     $$self{_GUI}{hboxsearchstart}->pack_start($$self{_GUI}{connFavourite}, 1, 1, 0);
     $$self{_GUI}{connFavourite}->set_image(PACIcons::icon_image('favourite_off','gtk-about'));
     $$self{_GUI}{connFavourite}->set('can-focus' => 0);
-    $$self{_GUI}{connFavourite}->set_tooltip_text('Add to/remove from favourites connections list');
+    $$self{_GUI}{connFavourite}->set_tooltip_text(_t('Add to/remove from favourites connections list'));
 
     $$self{_GUI}{hboxclusters} = create_box('horizontal', 0);
     $$self{_GUI}{hbox0}->pack_start($$self{_GUI}{hboxclusters}, 0, 1, 0);
@@ -1168,7 +1168,7 @@ sub _initGUI {
     $$self{_GUI}{hboxclusters}->pack_start($$self{_GUI}{clusterBtn}, 1, 1, 0);
     $$self{_GUI}{clusterBtn}->set_image(PACIcons::icon_image('group','asbru-cluster-manager2'));
     $$self{_GUI}{clusterBtn}->set('can-focus' => 0);
-    $$self{_GUI}{clusterBtn}->set_tooltip_text('Open the Clusters Administration Console');
+    $$self{_GUI}{clusterBtn}->set_tooltip_text(_t('Open the Clusters Administration Console'));
 
     # Create "Scripts" button
     if ($$self{_CFG}{'defaults'}{'layout'} eq 'Compact') {
@@ -1182,7 +1182,7 @@ sub _initGUI {
     if ($$self{_CFG}{'defaults'}{'layout'} eq 'Compact') {
         $$self{_GUI}{scriptsBtn}->get_style_context()->add_class("button-cp");
     }
-    $$self{_GUI}{scriptsBtn}->set_tooltip_text('Open the Scripts Administration Console');
+    $$self{_GUI}{scriptsBtn}->set_tooltip_text(_t('Open the Scripts Administration Console'));
 
     # Create "Clusters" button
     if ($$self{_CFG}{'defaults'}{'layout'} eq 'Compact') {
@@ -1194,7 +1194,7 @@ sub _initGUI {
     $$self{_GUI}{hboxclusters}->pack_start($$self{_GUI}{pccBtn}, 1, 1, 0);
     $$self{_GUI}{pccBtn}->set_image(PACIcons::icon_image('applications-system','gtk-justify-fill'));
     $$self{_GUI}{pccBtn}->set('can-focus' => 0);
-    $$self{_GUI}{pccBtn}->set_tooltip_text("Open the Power Clusters Controller:\nexecute commands in every clustered terminal from this single window");
+    $$self{_GUI}{pccBtn}->set_tooltip_text(_t("Open the Power Clusters Controller:\nexecute commands in every clustered terminal from this single window"));
 
     # Create a vbox for info tab, connections (if tabbed) and button bar
     # Desired layout:
@@ -1284,7 +1284,7 @@ sub _initGUI {
     $$self{_GUI}{showConnBtn}->set_image(PACIcons::icon_image('folder','asbru-treelist'));
     $$self{_GUI}{showConnBtn}->set_active(1);
     $$self{_GUI}{showConnBtn}->set('can-focus' => 0);
-    $$self{_GUI}{showConnBtn}->set_tooltip_text('Show/Hide connections tree panel');
+    $$self{_GUI}{showConnBtn}->set_tooltip_text(_t('Show/Hide connections tree panel'));
     $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{showConnBtn}, 0, 1, 0);
 
     # Create "Wake on LAN" button
@@ -1292,7 +1292,7 @@ sub _initGUI {
     $$self{_GUI}{wolBtn}->set_image(PACIcons::icon_image('connect','asbru-wol'));
     $$self{_GUI}{wolBtn}->set_always_show_image(1);
     $$self{_GUI}{wolBtn}->set('can-focus' => 0);
-    $$self{_GUI}{wolBtn}->set_tooltip_text('Start the "Wake On LAN" utility window');
+    $$self{_GUI}{wolBtn}->set_tooltip_text(_t('Start the "Wake On LAN" utility window'));
     $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{wolBtn}, 1, 1, 0);
 
     # Create "Local Shell" button
@@ -1300,7 +1300,7 @@ sub _initGUI {
     if ($$self{_CFG}{'defaults'}{'layout'} eq 'Compact') {
         $$self{_GUI}{hboxclusters}->pack_start($$self{_GUI}{shellBtn}, 1, 1, 0);
     } else {
-        $$self{_GUI}{shellBtn}->set_label('Local shell');
+        $$self{_GUI}{shellBtn}->set_label(_t('Local shell'));
         $$self{_GUI}{shellBtn}->set_always_show_image(1);
         $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{shellBtn}, 1, 1, 0);
     }
@@ -1309,7 +1309,7 @@ sub _initGUI {
     if ($$self{_CFG}{'defaults'}{'layout'} eq 'Compact') {
         $$self{_GUI}{shellBtn}->get_style_context()->add_class("button-cp");
     }
-    $$self{_GUI}{shellBtn}->set_tooltip_text('Launch new local shell');
+    $$self{_GUI}{shellBtn}->set_tooltip_text(_t('Launch new local shell'));
 
     # Create "Preferences" button
     $$self{_GUI}{configBtn} = create_button();
@@ -1317,13 +1317,13 @@ sub _initGUI {
     if ($$self{_CFG}{'defaults'}{'layout'} eq 'Compact') {
         $$self{_GUI}{hboxclusters}->pack_start($$self{_GUI}{configBtn}, 1, 1, 0);
     } else {
-        $$self{_GUI}{configBtn}->set_label('Preferences');
+        $$self{_GUI}{configBtn}->set_label(_t('Preferences'));
         $$self{_GUI}{configBtn}->set_always_show_image(1);
         $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{configBtn}, 1, 1, 0);
     }
     $$self{_GUI}{configBtn}->set_image(PACIcons::icon_image('settings','gtk-preferences'));
     $$self{_GUI}{configBtn}->set('can-focus' => 0);
-    $$self{_GUI}{configBtn}->set_tooltip_text('Open the general preferences control');
+    $$self{_GUI}{configBtn}->set_tooltip_text(_t('Open the general preferences control'));
 
     # Create "Save" button
     $$self{_GUI}{saveBtn} = create_button('Save');
@@ -1331,7 +1331,7 @@ sub _initGUI {
     $$self{_GUI}{saveBtn}->set_image(PACIcons::icon_image('save','gtk-save'));
     $$self{_GUI}{saveBtn}->set('can-focus' => 0);
     $$self{_GUI}{saveBtn}->set_sensitive(0);
-    $$self{_GUI}{saveBtn}->set_tooltip_text('Save the latest configuration changes, see also the "Automatically save every configuration change" field under "Preferences"->"Main Options"');
+    $$self{_GUI}{saveBtn}->set_tooltip_text(_t('Save the latest configuration changes, see also the "Automatically save every configuration change" field under "Preferences"->"Main Options"'));
     $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{saveBtn}, 1, 1, 0);
 
     # Create "Lock/Unlock" button
@@ -1342,14 +1342,14 @@ sub _initGUI {
     eval { $$self{_GUI}{lockApplicationBtn}->set_always_show_image(1); };
     $$self{_GUI}{lockApplicationBtn}->set_active(0);
     $$self{_GUI}{lockApplicationBtn}->set('can-focus' => 0);
-    $$self{_GUI}{lockApplicationBtn}->set_tooltip_text('Password [un]lock GUI. In order to use this functionality, check the "Protect with password" field under "Preferences"->"Main Options"');
+    $$self{_GUI}{lockApplicationBtn}->set_tooltip_text(_t('Password [un]lock GUI. In order to use this functionality, check the "Protect with password" field under "Preferences"->"Main Options"'));
     $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{lockApplicationBtn}, 0, 1, 0);
 
     # Create "About" button
     $$self{_GUI}{aboutBtn} = create_button();
     $$self{_GUI}{aboutBtn}->set_image(PACIcons::icon_image('about','gtk-about'));
     $$self{_GUI}{aboutBtn}->set('can-focus' => 0);
-    $$self{_GUI}{aboutBtn}->set_tooltip_text('Show the *so needed* "About" dialog');
+    $$self{_GUI}{aboutBtn}->set_tooltip_text(_t('Show the *so needed* "About" dialog'));
     $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{aboutBtn}, 0, 1, 0);
 
     # Create "Quit" button
@@ -1358,7 +1358,7 @@ sub _initGUI {
     if ($$self{_CFG}{'defaults'}{'layout'} eq 'Compact') {
         $$self{_GUI}{hboxclusters}->pack_start($$self{_GUI}{quitBtn}, 1, 1, 0);
     } else {
-        $$self{_GUI}{quitBtn}->set_label('Quit');
+        $$self{_GUI}{quitBtn}->set_label(_t('Quit'));
         $$self{_GUI}{quitBtn}->set_always_show_image(1);
         $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{quitBtn}, 1, 1, 0);
     }
@@ -1367,7 +1367,7 @@ sub _initGUI {
     eval { $$self{_GUI}{quitBtn}->set_can_default(0); };
     eval { $$self{_GUI}{quitBtn}->set_activates_default(0); };
     $$self{_GUI}{quitBtn}->set('can-focus' => 0);
-    $$self{_GUI}{quitBtn}->set_tooltip_text('Close all terminals and terminate the application');
+    $$self{_GUI}{quitBtn}->set_tooltip_text(_t('Close all terminals and terminate the application'));
 
     # Setup some window properties.
     $$self{_GUI}{main}->set_title("$APPNAME" . ($$self{_READONLY} ? ' - READ ONLY MODE' : ''));
@@ -1404,7 +1404,7 @@ sub _initGUI {
             _setWindowPaintable($$self{_GUI}{_PACTABS});
         }
         # Setup some window properties.
-        $$self{_GUI}{_PACTABS}->set_title("Terminals Tabbed Window : $APPNAME (v$APPVERSION)");
+        $$self{_GUI}{_PACTABS}->set_title(sprintf(_t('Terminals Tabbed Window : %s (v%s)'), $APPNAME, $APPVERSION));
         $$self{_GUI}{_PACTABS}->set_position('center');
         $$self{_GUI}{_PACTABS}->set_size_request(200, 100);
         $$self{_GUI}{_PACTABS}->set_default_size(600, 400);
@@ -1633,7 +1633,7 @@ sub _setupCallbacks {
 
         foreach my $uuid (@{ $$self{'DND'}{'selection'} }) {
             if (($$self{_CFG}{'environments'}{$uuid}{'_is_group'}) || ($uuid eq '__PAC__ROOT__')) {
-                if (!_wConfirm($$self{_GUI}{main}, "<b>ATTENTION!!</b> You have dropped some group(s)\nAre you sure you want to start <b>ALL</b> of its child connections?")) {
+                if (!_wConfirm($$self{_GUI}{main}, _t("<b>ATTENTION!!</b> You have dropped some group(s)\nAre you sure you want to start <b>ALL</b> of its child connections?"))) {
                     return 1;
                 }
                 map $tmp{$_} = 1, $$self{_GUI}{treeConnections}->_getChildren($uuid, 0, 1);
@@ -1745,7 +1745,7 @@ sub _setupCallbacks {
 
                 foreach my $uuid (@{ $$self{'DND'}{'selection'} }) {
                     if (($$self{_CFG}{'environments'}{$uuid}{'_is_group'}) || ($uuid eq '__PAC__ROOT__')) {
-                        if (!_wConfirm($$self{_GUI}{main}, "<b>ATTENTION!!</b> You have dropped some group(s)\nAre you sure you want to start <b>ALL</b> of its child connections?")) {
+                        if (!_wConfirm($$self{_GUI}{main}, _t("<b>ATTENTION!!</b> You have dropped some group(s)\nAre you sure you want to start <b>ALL</b> of its child connections?"))) {
                             return 1;
                         }
                         map $tmp{$_} = 1, $$self{_GUI}{treeConnections}->_getChildren($uuid, 0, 1);
@@ -1852,7 +1852,7 @@ sub _setupCallbacks {
             return 1;
         }
 
-        my $new_group = _wEnterValue($$self{_GUI}{main}, "<b>Creating new group</b>"  , "Enter a name for the new group under '$parent_name'");
+        my $new_group = _wEnterValue($$self{_GUI}{main}, _t("<b>Creating new group</b>")  , sprintf(_t("Enter a name for the new group under '%s'"), $parent_name));
         if ((! defined $new_group) || ($new_group =~ /^\s*$/go) || ($new_group eq '__PAC__ROOT__')) {
             return 1;
         }
@@ -1898,12 +1898,12 @@ sub _setupCallbacks {
         my $node = $$self{_CFG}{'environments'}{$node_uuid}{'name'};
 
         if ($$self{_CFG}{'environments'}{$node_uuid}{'_protected'}) {
-            return _wMessage($$self{_GUI}{main}, "Cannot rename selection:\nSelected node is <b>Protected</b>");
+            return _wMessage($$self{_GUI}{main}, _t("Cannot rename selection:\nSelected node is <b>Protected</b>"));
         }
 
         my ($new_name, $new_title);
         if ($$self{_CFG}{'environments'}{$node_uuid}{'_is_group'}) {
-            $new_name = _wEnterValue($$self{_GUI}{main}, "<b>Renaming Group</b>", "Enter a new name for Group <b>$node</b>", $node);
+            $new_name = _wEnterValue($$self{_GUI}{main}, _t("<b>Renaming Group</b>"), sprintf(_t('Enter a new name for Group <b>%s</b>'), $node), $node);
             $new_title = 'x';
         } else {
             ($new_name, $new_title) = _wAddRenameNode('rename', $$self{_CFG}, $node_uuid);
@@ -1934,14 +1934,14 @@ sub _setupCallbacks {
             return 1;
         }
         if ($self->_hasProtectedChildren(\@del)) {
-            return _wMessage($$self{_GUI}{main}, "Cannot delete selection.\n\nThere are <b>protected</b> nodes selected.");
+            return _wMessage($$self{_GUI}{main}, _t("Cannot delete selection.\n\nThere are <b>protected</b> nodes selected."));
         }
 
         if (scalar(@del) > 1) {
-            if (!_wConfirm($$self{_GUI}{main}, "Delete <b>" . (scalar(@del)) . "</b> nodes and ALL of their contents?")) {
+            if (!_wConfirm($$self{_GUI}{main}, sprintf(_t('Delete <b>%d</b> nodes and ALL of their contents?'), scalar(@del)))) {
                 return 1;
             }
-        } elsif (!_wConfirm($$self{_GUI}{main}, "Delete node <b>" . __($$self{_CFG}{'environments'}{ $del[0] }{'name'}) . "</b> and ALL of its contents?")) {
+        } elsif (!_wConfirm($$self{_GUI}{main}, sprintf(_t('Delete node <b>%s</b> and ALL of its contents?'), __($$self{_CFG}{'environments'}{ $del[0] }{'name'})))) {
             return 1;
         }
         # Delete selected nodes from treeConnections
@@ -2538,7 +2538,7 @@ sub _setupCallbacks {
             }
         }
         if (((scalar(@sel)>1) || ((scalar(@sel)==1) && $is_group)) && ($self->_hasProtectedChildren(\@sel))) {
-            return _wMessage($$self{_GUI}{main}, "Cannot " . (scalar(@sel) > 1 ? 'Bulk ' : ' ') . "Edit selection:\nThere are <b>Protected</b> nodes selected");
+            return _wMessage($$self{_GUI}{main}, (scalar(@sel) > 1 ? _t("Cannot Bulk Edit selection:\nThere are <b>Protected</b> nodes selected") : _t("Cannot Edit selection:\nThere are <b>Protected</b> nodes selected")));
         }
 
         if ((scalar(@sel) == 1) && (! $is_group)) {
@@ -2683,7 +2683,7 @@ sub _setupCallbacks {
 
     # Capture TABs window closing
     ! $$self{_CFG}{defaults}{'tabs in main window'} and $$self{_GUI}{_PACTABS}->signal_connect('delete_event' => sub {
-        if ($$self{_GUILOCKED} || ! _wConfirm($$self{_GUI}{_PACTABS}, "Close <b>TABBED TERMINALS</b> Window ?")) {
+        if ($$self{_GUILOCKED} || ! _wConfirm($$self{_GUI}{_PACTABS}, _t("Close <b>TABBED TERMINALS</b> Window ?"))) {
             return 1;
         }
         foreach my $uuid (keys %RUNNING) {
@@ -2951,10 +2951,10 @@ sub _unlockAsbru {
     if (!$CIPHER->salt()) {
         $CIPHER->salt(pack('Q',$SALT));
     }
-    my $pass = _wEnterValue($$self{_GUI}{main}, 'GUI Unlock', 'Enter current GUI Password to remove protection...', undef, 0, 'asbru-protected');
+    my $pass = _wEnterValue($$self{_GUI}{main}, _t('GUI Unlock'), _t('Enter current GUI Password to remove protection...'), undef, 0, 'asbru-protected');
     if ((! defined $pass) || ($pass ne $CIPHER->decrypt_hex($$self{_CFG}{'defaults'}{'gui password'}))) {
         $$self{_GUI}{lockApplicationBtn}->set_active(1);
-        _wMessage($$self{_WINDOWCONFIG}, 'ERROR: Wrong password!!');
+        _wMessage($$self{_WINDOWCONFIG}, _t('ERROR: Wrong password!!'));
         return 0;
     }
 
@@ -3314,7 +3314,7 @@ sub _treeConnections_menu_lite {
                 my $new_var = _wEnterValue(
                     $$self{_GUI}{main},
                     "Change variable <b>" . __("<V:$j>") . "</b>",
-                    'Enter a NEW value or close to keep this value...',
+                    _t('Enter a NEW value or close to keep this value...'),
                     $var
                 );
                 if (!defined $new_var) {
@@ -3337,7 +3337,7 @@ sub _treeConnections_menu_lite {
     # Send Wake On LAN magic packet
     if ($sel[0] ne '__PAC_SHELL__') {
         push(@tree_menu_items, {
-            label => 'Wake On LAN...' . ($$self{_CFG}{'environments'}{$sel[0]}{'use proxy'} || $$self{_CFG}{'defaults'}{'use proxy'} ? '(can\'t, PROXY configured!!)' : ''),
+            label => _t('Wake On LAN...') . ($$self{_CFG}{'environments'}{$sel[0]}{'use proxy'} || $$self{_CFG}{'defaults'}{'use proxy'} ? _t('(can\'t, PROXY configured!!)') : ''),
             stockicon => 'asbru-wol',
             sensitive => ! ($$self{_CFG}{'environments'}{$sel[0]}{'use proxy'} || $$self{_CFG}{'defaults'}{'use proxy'}) && (scalar(@sel) >= 1) && (scalar(@sel) == 1) && (! ($$self{_CFG}{'environments'}{$sel[0]}{'_is_group'} || $sel[0] eq '__PAC__ROOT__')),
             code => sub { $self->_setCFGChanged(_wakeOnLan($$self{_CFG}{'environments'}{$sel[0]}, $sel[0])); }
@@ -3348,7 +3348,7 @@ sub _treeConnections_menu_lite {
     my @submenu_nconns;
     foreach my $i (2 .. 9) {
         push(@submenu_nconns, {
-            label => "$i instances",
+            label => sprintf(_t('%d instances'), $i),
             code => sub {
                 my @idx;
                 foreach my $uuid (@sel) {
@@ -3378,7 +3378,7 @@ sub _treeConnections_menu_lite {
     logical_icon => 'new', stockicon => 'gtk-new',
         sensitive => scalar @sel >= 1,
         code => sub {
-            my $cluster = _wEnterValue($$self{_GUI}{main}, 'Enter a name for the <b>New Cluster</b>');
+            my $cluster = _wEnterValue($$self{_GUI}{main}, _t('Enter a name for the <b>New Cluster</b>'));
             if ((!defined $cluster) || ($cluster =~ /^\s*$/go)){
                 return 1;
             }
@@ -3406,7 +3406,7 @@ sub _treeConnections_menu_lite {
     foreach my $cluster (sort { $a cmp $b } keys %clusters) {
         my $tmp = $cluster;
         push(@submenu_cluster, {
-            label => "$cluster ($clusters{$cluster}{total} terminals connected)",
+            label => sprintf(_t('%s (%d terminals connected)'), $cluster, $clusters{$cluster}{total}),
             tooltip => $clusters{$cluster}{connections},
             sensitive => $cluster ne $$self{_CLUSTER},
             code => sub {
@@ -3476,7 +3476,7 @@ sub _treeConnections_menu {
         label => 'Expand all',
     logical_icon => 'add', stockicon => 'gtk-add',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','expand_all'),
-        tooltip => 'Expand ALL (including sub-nodes)',
+        tooltip => _t('Expand ALL (including sub-nodes)'),
         sensitive => 1,
         code => sub { $$self{_GUI}{treeConnections}->expand_all(); }
     });
@@ -3485,7 +3485,7 @@ sub _treeConnections_menu {
         label => 'Collapse all',
     logical_icon => 'delete_action', stockicon => 'gtk-remove',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','collaps_all'),
-        tooltip => 'Collapse ALL (including sub-nodes)',
+        tooltip => _t('Collapse ALL (including sub-nodes)'),
         sensitive => 1,
         code => sub { $$self{_GUI}{treeConnections}->collapse_all(); }
     });
@@ -3493,10 +3493,10 @@ sub _treeConnections_menu {
     # Toggle Protect
     if (scalar(@sel) >= 1 && $sel[0] ne '__PAC__ROOT__') {
         push(@tree_menu_items, {
-            label => scalar(@sel) > 1 ? ('Toggle Protected state') : (($is_protected ? 'Un-' : '') . 'Protect'),
+            label => scalar(@sel) > 1 ? _t('Toggle Protected state') : ($is_protected ? _t('Un-Protect') : _t('Protect')),
             stockicon => 'asbru-' . ($is_protected ? 'un' : '') . 'protected',
             shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','protection'),
-            tooltip => "Protect or not this node, in order to avoid any changes (Edit, Delete, Rename, ...)",
+            tooltip => _t("Protect or not this node, in order to avoid any changes (Edit, Delete, Rename, ...)"),
             sensitive => 1,
             code => sub { $self->__treeToggleProtection(); }
         });
@@ -3507,7 +3507,7 @@ sub _treeConnections_menu {
             label => "Edit connection$p",
             logical_icon => 'edit', stockicon => 'gtk-edit',
             shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','edit_node'),
-            tooltip => "Edit this connection\'s data",
+            tooltip => _t("Edit this connection\'s data"),
             sensitive => 1,
             code => sub { $$self{_GUI}{connEditBtn}->clicked(); }
         });
@@ -3530,7 +3530,7 @@ sub _treeConnections_menu {
             label => 'Bulk Edit connections...',
             logical_icon => 'edit', stockicon => 'gtk-edit',
             shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','edit_node'),
-            tooltip => "Bulk edit some values of selected connection\'s",
+            tooltip => _t("Bulk edit some values of selected connection\'s"),
             sensitive => 1,
             code => sub { $$self{_GUI}{connEditBtn}->clicked(); }
         });
@@ -3576,7 +3576,7 @@ sub _treeConnections_menu {
                 my $new_var = _wEnterValue(
                     $$self{_GUI}{main},
                     "Change variable <b>" . __("<V:$j>") . "</b>",
-                    'Enter a NEW value or close to keep this value...',
+                    _t('Enter a NEW value or close to keep this value...'),
                     $var
                 );
                 if (!defined $new_var) {
@@ -3602,10 +3602,10 @@ sub _treeConnections_menu {
     # Start all connections of the selected group
     if (scalar @sel == 1 && $$self{_CFG}{'environments'}{$sel[0]}{'_is_group'}) {
         push(@tree_menu_items, {
-            label => 'Start Group',
+            label => _t('Start Group'),
             stockicon => 'asbru-group-connect',
             shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections', 'connect'),
-            tooltip => "Start all connections of this group",
+            tooltip => _t("Start all connections of this group"),
             code => sub{
                 $$self{_GUI}{connExecBtn}->clicked();
             }
@@ -3615,9 +3615,9 @@ sub _treeConnections_menu {
     if (scalar @sel == 1 && ($$self{_CFG}{'environments'}{$sel[0]}{'_is_group'} || $sel[0] eq '__PAC__ROOT__')) {
         # Add Connection
         push(@tree_menu_items, {
-            label => 'Add Connection',
+            label => _t('Add Connection'),
             stockicon => 'asbru-node-add',
-            tooltip => "Create a new connection under '" . ($sel[0] eq '__PAC__ROOT__' ? 'ROOT' : $$self{_CFG}{'environments'}{$sel[0]}{'name'}) . "'",
+            tooltip => sprintf(_t("Create a new connection under '%s'"), ($sel[0] eq '__PAC__ROOT__' ? 'ROOT' : $$self{_CFG}{'environments'}{$sel[0]}{'name'})),
             sensitive => !$is_protected,
             code => sub{
                 $$self{_GUI}{connAddBtn}->clicked();
@@ -3625,9 +3625,9 @@ sub _treeConnections_menu {
         });
         # Add Group
         push(@tree_menu_items, {
-            label => 'Add Group',
+            label => _t('Add Group'),
             stockicon => 'asbru-group-add',
-            tooltip => "Create a new group under '" . ($sel[0] eq '__PAC__ROOT__' ? 'ROOT' : $$self{_CFG}{'environments'}{$sel[0]}{'name'}) . "'",
+            tooltip => sprintf(_t("Create a new group under '%s'"), ($sel[0] eq '__PAC__ROOT__' ? 'ROOT' : $$self{_CFG}{'environments'}{$sel[0]}{'name'})),
             sensitive => !$is_protected,
             code => sub{
                 $$self{_GUI}{groupAddBtn}->clicked();
@@ -3709,7 +3709,7 @@ sub _treeConnections_menu {
     # Send Wake On LAN magic packet
     push(@tree_menu_items, {
 
-        label => 'Wake On LAN...' . ($$self{_CFG}{'environments'}{$sel[0]}{'use proxy'} || $$self{_CFG}{'defaults'}{'use proxy'} ? '(can\'t, PROXY configured!!)' : ''),
+        label => _t('Wake On LAN...') . ($$self{_CFG}{'environments'}{$sel[0]}{'use proxy'} || $$self{_CFG}{'defaults'}{'use proxy'} ? _t('(can\'t, PROXY configured!!)') : ''),
         stockicon => 'asbru-wol',
         sensitive => ! ($$self{_CFG}{'environments'}{$sel[0]}{'use proxy'} || $$self{_CFG}{'defaults'}{'use proxy'}) && (scalar(@sel) >= 1) && (scalar(@sel) == 1) && (! ($$self{_CFG}{'environments'}{$sel[0]}{'_is_group'} || $sel[0] eq '__PAC__ROOT__')),
         code => sub { $self->_setCFGChanged(_wakeOnLan($$self{_CFG}{'environments'}{$sel[0]}, $sel[0])); }
@@ -3719,7 +3719,7 @@ sub _treeConnections_menu {
     my @submenu_nconns;
     foreach my $i (2 .. 9) {
         push(@submenu_nconns, {
-            label => "$i instances",
+            label => sprintf(_t('%d instances'), $i),
             code => sub {
                 my @idx;
                 foreach my $uuid (@sel) {
@@ -3747,7 +3747,7 @@ sub _treeConnections_menu {
     logical_icon => 'new', stockicon => 'gtk-new',
         sensitive => ((scalar @sel >= 1) && ($sel[0] ne '__PAC__ROOT__')),
         code => sub {
-            my $cluster = _wEnterValue($$self{_GUI}{main}, 'Enter a name for the <b>New Cluster</b>');
+            my $cluster = _wEnterValue($$self{_GUI}{main}, _t('Enter a name for the <b>New Cluster</b>'));
             if ((! defined $cluster) || ($cluster =~ /^\s*$/go)) {
                 return 1;
             }
@@ -3782,7 +3782,7 @@ sub _treeConnections_menu {
     foreach my $cluster (sort { $a cmp $b } keys %clusters) {
         my $tmp = $cluster;
         push(@submenu_cluster, {
-            label => "$cluster ($clusters{$cluster}{total} terminals connected)",
+            label => sprintf(_t('%s (%d terminals connected)'), $cluster, $clusters{$cluster}{total}),
             tooltip => $clusters{$cluster}{connections},
             sensitive => $cluster ne $$self{_CLUSTER},
             code => sub {
@@ -3902,7 +3902,7 @@ sub _startCluster {
     if ((scalar(@idx) >= 10)&&(!_wConfirm($$self{_GUI}{main}, "Are you sure you want to start <b>" . (scalar(@idx)) . " terminals from cluster '$cluster'</b> ?"))) {
         return 1;
     } elsif (!@idx) {
-        _wMessage($$self{_GUI}{main}, "Cluster <b>$cluster</b> contains no elements");
+        _wMessage($$self{_GUI}{main}, sprintf(_t('Cluster <b>%s</b> contains no elements'), $cluster));
         return 1;
     }
     $self->_launchTerminals(\@idx);
@@ -3939,14 +3939,14 @@ sub _launchTerminals {
     }
 
     my $wtmp;
-    scalar(@{ $terminals }) > 1 and $wtmp = _wMessage($$self{_GUI}{main}, "Starting <b><big>". (scalar(@{ $terminals })) . "</big></b> terminals...", 0);
+    scalar(@{ $terminals }) > 1 and $wtmp = _wMessage($$self{_GUI}{main}, sprintf(_t('Starting <b><big>%d</big></b> terminals...'), scalar(@{ $terminals })), 0);
     $$self{_NTERMINALS} = scalar(@{ $terminals });
 
     # Create all selected terminals
     foreach my $sel (@{ $terminals }) {
         my $uuid = $$sel[0];
         if (!defined $$self{_CFG}{'environments'}{$uuid}) {
-            _wMessage($$self{_GUI}{main}, "ERROR: UUID <b>$uuid</b> does not exist in DDBB\nNot starting connection!", 1);
+            _wMessage($$self{_GUI}{main}, sprintf(_t("ERROR: UUID <b>%s</b> does not exist in DDBB\nNot starting connection!"), $uuid), 1);
             next;
         } elsif ($$self{_CFG}{'environments'}{$uuid}{_is_group} || ($uuid eq '__PAC__ROOT__')) {
             if ($$self{_VERBOSE}) {
@@ -4061,15 +4061,15 @@ sub _quitProgram {
 
     # Check for user confirmation for close/save
     if (!$force) {
-        my $string = "Are you sure you want to <b>exit</b> $APPNAME ?";
-        $rc and $string .= "\n\n(" . ($rc > 1 ? "there are $rc open terminals" : "there is $rc open terminal")  . ")";
+        my $string = sprintf(_t('Are you sure you want to <b>exit</b> %s ?'), $APPNAME);
+        $rc and $string .= "\n\n(" . ($rc > 1 ? sprintf(_t('there are %d open terminals'), $rc) : sprintf(_t('there is %d open terminal'), $rc))  . ")";
         if ($$self{_CFG}{'defaults'}{'confirm exit'} || $rc) {
             if (!_wConfirm($$self{_GUI}{main}, $string, 'yes')) {
                 return 1;
             }
         };
         if ($changed && (!$$self{_CFG}{defaults}{'save on exit'})) {
-            my $opt = _wYesNoCancel($$self{_GUI}{main}, "<b>Configuration has changed.</b>\n\nSave changes?");
+            my $opt = _wYesNoCancel($$self{_GUI}{main}, _t("<b>Configuration has changed.</b>\n\nSave changes?"));
             $save = $opt eq 'yes';
             if ($opt eq 'cancel') {
                 return 1;
@@ -4209,9 +4209,9 @@ sub _saveConfiguration {
     # Do not keep passwords in plain text in the configuration
     _cipherCFG($cfg);
     # Do store the configuration on disk
-    nstore($cfg, $CFG_FILE_NFREEZE) or _wMessage($$self{_GUI}{main}, "ERROR: Could not save config file '$CFG_FILE_NFREEZE':\n\n$!");
+    nstore($cfg, $CFG_FILE_NFREEZE) or _wMessage($$self{_GUI}{main}, sprintf(_t("ERROR: Could not save config file '%s':\n\n%s"), $CFG_FILE_NFREEZE, $!));
     if ($R_CFG_FILE) {
-        nstore($cfg, $R_CFG_FILE) or _wMessage($$self{_GUI}{main}, "ERROR: Could not save config file '$R_CFG_FILE':\n\n$!\n\nLocal copy saved at '$CFG_FILE_NFREEZE'");
+        nstore($cfg, $R_CFG_FILE) or _wMessage($$self{_GUI}{main}, sprintf(_t("ERROR: Could not save config file '%s':\n\n%s\n\nLocal copy saved at '%s'"), $R_CFG_FILE, $!, $CFG_FILE_NFREEZE));
     }
     # Restore passwords
     _decipherCFG($cfg);
@@ -4684,7 +4684,7 @@ sub _updateGUIPreferences {
 
     $self->_clearLeftMenuTabLabels();
     if ($$self{_CFG}{defaults}{'show tree titles'}) {
-        $$self{_GUI}{nbTreeTabLabel}->set_text(' Connections');
+        $$self{_GUI}{nbTreeTabLabel}->set_text(_t(' Connections'));
     }
     $$self{_GUI}{connSearch}->set_sensitive(1);
     $$self{_GUI}{groupAddBtn}->set_sensitive($total eq 1 && ($is_group || $is_root) && !$protected);
@@ -4947,7 +4947,7 @@ sub _updateGUIFavourites {
 
     $self->_clearLeftMenuTabLabels();
     if ($$self{_CFG}{defaults}{'show tree titles'}) {
-        $$self{_GUI}{nbFavTabLabel}->set_text(' Favourites');
+        $$self{_GUI}{nbFavTabLabel}->set_text(_t(' Favourites'));
     }
 
     $$self{_GUI}{connSearch}->set_sensitive(0);
@@ -4982,7 +4982,7 @@ sub _updateGUIHistory {
 
     $self->_clearLeftMenuTabLabels();
     if ($$self{_CFG}{defaults}{'show tree titles'}) {
-        $$self{_GUI}{nbHistTabLabel}->set_text(' History');
+        $$self{_GUI}{nbHistTabLabel}->set_text(_t(' History'));
     }
     $$self{_GUI}{connSearch}->set_sensitive(0);
     $$self{_GUI}{groupAddBtn}->set_sensitive(0);
@@ -5014,7 +5014,7 @@ sub _updateGUIClusters {
 
     $self->_clearLeftMenuTabLabels();
     if ($$self{_CFG}{defaults}{'show tree titles'}) {
-        $$self{_GUI}{nbCluTabLabel}->set_text(' Clusters');
+        $$self{_GUI}{nbCluTabLabel}->set_text(_t(' Clusters'));
     }
     $$self{_GUI}{connSearch}->set_sensitive(0);
     $$self{_GUI}{groupAddBtn}->set_sensitive(0);
@@ -5222,13 +5222,13 @@ sub _cutNodes {
         return 1;
     }
     if ($self->_hasProtectedChildren(\@sel_uuids)) {
-        return _wMessage($$self{_GUI}{main}, "Cannot cut selection.\n\nThere are <b>protected</b> nodes selected.");
+        return _wMessage($$self{_GUI}{main}, _t("Cannot cut selection.\n\nThere are <b>protected</b> nodes selected."));
     }
 
     # Check that the cut node is not protected
     if ($$self{_CFG}{'environments'}{$sel_uuids[0]}{'_is_group'} && $$self{_CFG}{'environments'}{$sel_uuids[0]}{'_protected'}) {
         print("ERROR: Cannot cut a protected folder [$$self{_CFG}{'environments'}{$sel_uuids[0]}{name}]\n");
-        return _wMessage($$self{_GUI}{main}, "Cannot cut a protected folder:\n\n\t<b>$$self{_CFG}{'environments'}{$sel_uuids[0]}{name}</b>");
+        return _wMessage($$self{_GUI}{main}, sprintf(_t("Cannot cut a protected folder:\n\n\t<b>%s</b>"), $$self{_CFG}{'environments'}{$sel_uuids[0]}{name}));
     }
 
     # Check that parent node is not protected
@@ -5236,7 +5236,7 @@ sub _cutNodes {
         my $parent =  $$self{_CFG}{'environments'}{$uuid}{'parent'};
         if ($$self{_CFG}{'environments'}{$parent}{'_is_group'} && $$self{_CFG}{'environments'}{$parent}{'_protected'}) {
             print("ERROR: Cannot cut from a protected folder [$$self{_CFG}{'environments'}{$parent}{name}]\n");
-            return _wMessage($$self{_GUI}{main}, "Cannot cut from a protected folder:\n\n\t<b>$$self{_CFG}{'environments'}{$parent}{name}</b>");
+            return _wMessage($$self{_GUI}{main}, sprintf(_t("Cannot cut from a protected folder:\n\n\t<b>%s</b>"), $$self{_CFG}{'environments'}{$parent}{name}));
         }
     }
 
@@ -5276,7 +5276,7 @@ sub _pasteNodes {
 
     if ($$self{_CFG}{'environments'}{$parent}{'_is_group'} && $$self{_CFG}{'environments'}{$parent}{'_protected'}) {
         print("ERROR: Cannot paste into a protected folder [$$self{_CFG}{'environments'}{$parent}{name}]\n");
-        return _wMessage($$self{_GUI}{main}, "Cannot paste into a protected folder:\n\n\t<b>$$self{_CFG}{'environments'}{$parent}{name}</b>");
+        return _wMessage($$self{_GUI}{main}, sprintf(_t("Cannot paste into a protected folder:\n\n\t<b>%s</b>"), $$self{_CFG}{'environments'}{$parent}{name}));
     }
 
     if ($parent ne $$self{_COPY}{'data'}{$uuid}{'original_parent'}) {
@@ -5369,7 +5369,7 @@ sub _cloneNodes {
     # Prevent cloning into a protected folder
     if (!defined($parent_uuid) || $$self{_CFG}{'environments'}{$parent_uuid}{_protected}) {
         print("ERROR: " . (defined($parent_uuid) ? "Cannot duplicate into a protected folder [$$self{_CFG}{'environments'}{$parent_uuid}{name}]\n" : "Cannot duplicate the root folder.\n"));
-        return _wMessage($$self{_GUI}{main}, (defined($parent_uuid) ? "Cannot duplicate into a protected folder:\n\n\t<b>$$self{_CFG}{'environments'}{$parent_uuid}{name}</b>" : "Cannot duplicate the root folder."));
+        return _wMessage($$self{_GUI}{main}, (defined($parent_uuid) ? sprintf(_t("Cannot duplicate into a protected folder:\n\n\t<b>%s</b>"), $$self{_CFG}{'environments'}{$parent_uuid}{name}) : _t('Cannot duplicate the root folder.')));
     }
 
     # Actually perform cloning
@@ -5410,7 +5410,7 @@ sub __exportNodes {
         return 1;
     }
 
-    my $w = _wMessage($$self{_WINDOWCONFIG}, "Please, wait while file <b>$file</b> is being exported...", 0);
+    my $w = _wMessage($$self{_WINDOWCONFIG}, sprintf(_t('Please, wait while file <b>%s</b> is being exported...'), $file), 0);
     Gtk3::main_iteration() while Gtk3::events_pending();
 
     # Make a backup of the original CFG
@@ -5435,10 +5435,10 @@ sub __exportNodes {
     require YAML;
     if (YAML::DumpFile($file, $cfg)) {
         $w->destroy();
-        _wMessage($$self{_WINDOWCONFIG}, "Connection(s) succesfully exported to:\n\n$file");
+        _wMessage($$self{_WINDOWCONFIG}, sprintf(_t("Connection(s) succesfully exported to:\n\n%s"), $file));
     } else {
         $w->destroy();
-        _wMessage($$self{_WINDOWCONFIG}, "ERROR: Could not export connection(s) to file <b>$file</b>:\n\n$!");
+        _wMessage($$self{_WINDOWCONFIG}, sprintf(_t("ERROR: Could not export connection(s) to file <b>%s</b>:\n\n%s"), $file, $!));
     }
 
     return 1;
@@ -5473,7 +5473,7 @@ sub __importNodes {
         return 1;
     }
 
-    my $w = _wMessage($$self{_GUI}{main}, "Please, wait while file <b>$file</b> is being imported...", 0);
+    my $w = _wMessage($$self{_GUI}{main}, sprintf(_t('Please, wait while file <b>%s</b> is being imported...'), $file), 0);
     Gtk3::main_iteration() while Gtk3::events_pending();
 
     require YAML;
@@ -5481,7 +5481,7 @@ sub __importNodes {
     eval { $$self{_COPY}{'data'} = YAML::LoadFile($file); };
     if ($@) {
         $w->destroy();
-        _wMessage($$self{_WINDOWCONFIG}, "ERROR: Could not import connection from file <b>$file</b>:\n\n$@");
+        _wMessage($$self{_WINDOWCONFIG}, sprintf(_t("ERROR: Could not import connection from file <b>%s</b>:\n\n%s"), $file, $@));
         return 1;
     }
 
@@ -5489,7 +5489,7 @@ sub __importNodes {
 
     # Full export file? (including config!)
     if (defined $$self{_COPY}{'data'}{'__PAC__EXPORTED__FULL__'}) {
-        if (! _wConfirm($$self{_GUI}{main}, "Selected config file is a <b>FULL</b> backup.\nImporting it will result in all current data being <b>substituted</b> by the new one.\n<b>Plus, it REQUIRES restarting the application</b>.\nReplace current configuration?")) {
+        if (! _wConfirm($$self{_GUI}{main}, _t("Selected config file is a <b>FULL</b> backup.\nImporting it will result in all current data being <b>substituted</b> by the new one.\n<b>Plus, it REQUIRES restarting the application</b>.\nReplace current configuration?"))) {
             delete $$self{_COPY}{'data'}{'children'};
             $w->destroy();
             return 1;
@@ -5512,7 +5512,7 @@ sub __importNodes {
         $self->_setCFGChanged(1);
         delete $$self{_CFG}{'__PAC__EXPORTED__'};
         delete $$self{_CFG}{'__PAC__EXPORTED__FULL__'};
-        _wMessage($$self{_WINDOWCONFIG}, "File <b>$file</b> succesfully imported.\n now <b>restarting</b>!", 0);
+        _wMessage($$self{_WINDOWCONFIG}, sprintf(_t("File <b>%s</b> succesfully imported.\n now <b>restarting</b>!"), $file), 0);
         sleep 1;
         Gtk3::main_iteration() while Gtk3::events_pending();
         sleep 1;
@@ -5527,7 +5527,7 @@ sub __importNodes {
     } elsif (! defined $$self{_COPY}{'data'}{'__PAC__EXPORTED__'}) {
         delete $$self{_COPY}{'data'}{'children'};
         $w->destroy();
-        _wMessage($$self{_WINDOWCONFIG}, "File <b>$file</b> does not look like a valid exported connection!");
+        _wMessage($$self{_WINDOWCONFIG}, sprintf(_t('File <b>%s</b> does not look like a valid exported connection!'), $file));
         return 1;
 
     # Correct partial export file
@@ -5540,7 +5540,7 @@ sub __importNodes {
         $$self{_COPY}{'data'} = {};
         _decipherCFG($$self{_CFG});
         $w->destroy();
-        _wMessage($$self{_WINDOWCONFIG}, "File <b>$file</b> succesfully imported:\n<b>$i</b> element(s) added");
+        _wMessage($$self{_WINDOWCONFIG}, sprintf(_t("File <b>%s</b> succesfully imported:\n<b>%d</b> element(s) added"), $file, $i));
         delete $$self{_CFG}{'__PAC__EXPORTED__'};
         delete $$self{_CFG}{'__PAC__EXPORTED__FULL__'};
         $self->_setCFGChanged(1);
@@ -5610,7 +5610,7 @@ sub _bulkEdit {
     $w{gui}{vboxaffect} = create_box('vertical', 0);
     $w{gui}{frameAffect}->add($w{gui}{vboxaffect});
 
-    $w{gui}{rb1level} = Gtk3::RadioButton->new_with_label('level affected', "1st level children");
+    $w{gui}{rb1level} = Gtk3::RadioButton->new_with_label(_t('level affected'), _t("1st level children"));
     $w{gui}{vboxaffect}->pack_start($w{gui}{rb1level}, 0, 1, 0);
     $w{gui}{rballlevel} = create_radio_button($w{gui}{rb1level}, "ALL sub-levels children");
     $w{gui}{vboxaffect}->pack_start($w{gui}{rballlevel}, 0, 1, 0);
@@ -5682,7 +5682,7 @@ sub _bulkEdit {
                     });
                 }
                 push(@menu_items, {
-                    label => 'Global variables...',
+                    label => _t('Global variables...'),
                     sensitive => scalar(@global_variables_menu),
                     submenu => \@global_variables_menu
                 });
@@ -5702,12 +5702,12 @@ sub _bulkEdit {
                     });
                 }
                 push(@menu_items, {
-                    label => 'Environment variables...',
+                    label => _t('Environment variables...'),
                     submenu => \@environment_menu
                 });
                 # Put an option to ask user for variable substitution
                 push(@menu_items, {
-                    label => 'Runtime substitution (<ASK:change_by_number>)',
+                    label => _t('Runtime substitution (<ASK:change_by_number>)'),
                     code => sub {
                         my $pos = $w{gui}{"entry$key"}->get_property('cursor_position');
                         $w{gui}{"entry$key"}->insert_text("<ASK:change_by_number>", -1, $w{gui}{"entry$key"}->get_position());
@@ -5716,8 +5716,8 @@ sub _bulkEdit {
                 });
                 # Populate with <ASK:*|> special string
                 push(@menu_items, {
-                    label => 'Interactive user choose from list',
-                    tooltip => 'User will be prompted to choose a value form a user defined list separated with "|" (pipes without quotes)',
+                    label => _t('Interactive user choose from list'),
+                    tooltip => _t('User will be prompted to choose a value form a user defined list separated with "|" (pipes without quotes)'),
                     code => sub {
                         my $pos = $w{gui}{"entry$key"}->get_property('cursor_position');
                         $w{gui}{"entry$key"}->insert_text('<ASK:descriptive line|opt1|opt2|...|optN>', -1, $w{gui}{"entry$key"}->get_position());
@@ -5726,8 +5726,8 @@ sub _bulkEdit {
                 });
                 # Populate with <CMD:*> special string
                 push(@menu_items, {
-                    label => 'Use a command output as value',
-                    tooltip => 'The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value',
+                    label => _t('Use a command output as value'),
+                    tooltip => _t('The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value'),
                     code => sub {
                         my $pos = $w{gui}{"entry$key"}->get_property('cursor_position');
                         $w{gui}{"entry$key"}->insert_text('<CMD:command to launch>', -1, $w{gui}{"entry$key"}->get_position());
@@ -5806,7 +5806,7 @@ sub _bulkEdit {
                 });
             }
             push(@menu_items, {
-                label => 'Global variables...',
+                label => _t('Global variables...'),
                 sensitive => scalar(@global_variables_menu),
                 submenu => \@global_variables_menu
             });
@@ -5825,13 +5825,13 @@ sub _bulkEdit {
                 });
             }
             push(@menu_items, {
-                label => 'Environment variables...',
+                label => _t('Environment variables...'),
                 submenu => \@environment_menu
             });
 
             # Put an option to ask user for variable substitution
             push(@menu_items, {
-                label => 'Runtime substitution (<ASK:change_by_number>)',
+                label => _t('Runtime substitution (<ASK:change_by_number>)'),
                 code => sub {
                     my $pos = $w{gui}{"entry$key"}->get_property('cursor_position');
                     $w{gui}{"entry$key"}->insert_text("<ASK:change_by_number>", -1, $w{gui}{"entry$key"}->get_position());
@@ -5841,8 +5841,8 @@ sub _bulkEdit {
 
             # Populate with <ASK:*|> special string
             push(@menu_items, {
-                label => 'Interactive user choose from list',
-                tooltip => 'User will be prompted to choose a value form a user defined list separated with "|" (pipes without quotes)',
+                label => _t('Interactive user choose from list'),
+                tooltip => _t('User will be prompted to choose a value form a user defined list separated with "|" (pipes without quotes)'),
                 code => sub {
                     my $pos = $w{gui}{"entry$key"}->get_property('cursor_position');
                     $w{gui}{"entry$key"}->insert_text('<ASK:descriptive line|opt1|opt2|...|optN>', -1, $w{gui}{"entry$key"}->get_position());
@@ -5852,8 +5852,8 @@ sub _bulkEdit {
 
             # Populate with <CMD:*> special string
             push(@menu_items, {
-                label => 'Use a command output as value',
-                tooltip => 'The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value',
+                label => _t('Use a command output as value'),
+                tooltip => _t('The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value'),
                 code => sub {
                     my $pos = $w{gui}{"entry$key"}->get_property('cursor_position');
                     $w{gui}{"entry$key"}->insert_text('<CMD:command to launch>', -1, $w{gui}{"entry$key"}->get_position());
@@ -5869,12 +5869,12 @@ sub _bulkEdit {
 
     $w{gui}{cbDelHidden} = Gtk3::CheckButton->new("Remove strings checked 'Hide' from the 'Expect' configuration");
     $w{gui}{vboxexpect}->pack_start($w{gui}{cbDelHidden}, 0, 1, 0);
-    $w{gui}{cbDelHidden}->set_tooltip_text("If checked, every field marked as 'hide' (for example, under 'Expect' TAB) will be erased.\nThis overrides any value set for both 'pass' and 'passphrase'");
+    $w{gui}{cbDelHidden}->set_tooltip_text(_t("If checked, every field marked as 'hide' (for example, under 'Expect' TAB) will be erased.\nThis overrides any value set for both 'pass' and 'passphrase'"));
 
     if ($cipher) {
         $w{gui}{cbCipher} = Gtk3::CheckButton->new("Cipher secure strings");
         $w{data}->get_content_area->pack_start($w{gui}{cbCipher}, 0, 1, 0);
-        $w{gui}{cbCipher}->set_tooltip_text("If checked, every passord-like and field marked as 'hide' (for example, under 'Expect' TAB) will be ciphered.\nThis may cause incompatibilities when importing from a server other than this.");
+        $w{gui}{cbCipher}->set_tooltip_text(_t("If checked, every passord-like and field marked as 'hide' (for example, under 'Expect' TAB) will be ciphered.\nThis may cause incompatibilities when importing from a server other than this."));
     }
 
     $w{data}->get_content_area->pack_start(create_separator(), 0, 1, 0);
@@ -5910,15 +5910,15 @@ sub _setCFGChanged {
         $$self{_GUI}{saveBtn}->set_label('READ ONLY INSTANCE');
         $$self{_GUI}{saveBtn}->set_sensitive(0);
     } elsif ($$self{_CFG}{defaults}{'auto save'}) {
-        $$self{_GUI}{saveBtn}->set_label('Auto saving ACTIVE');
-        $$self{_GUI}{saveBtn}->set_tooltip_text('Every configuration change will be saved automatically.  You can disable this feature in Preferences > Main Options.');
+        $$self{_GUI}{saveBtn}->set_label(_t('Auto saving ACTIVE'));
+        $$self{_GUI}{saveBtn}->set_tooltip_text(_t('Every configuration change will be saved automatically.  You can disable this feature in Preferences > Main Options.'));
         $$self{_GUI}{saveBtn}->set_sensitive(0);
         $self->_saveConfiguration(undef, 0);
     } else {
         $$self{_CFG}{tmp}{changed} = $stat;
         $$self{_GUI}{saveBtn}->set_sensitive($stat);
-        $$self{_GUI}{saveBtn}->set_label('_Save');
-        $$self{_GUI}{saveBtn}->set_tooltip_text('Save your configuration');
+        $$self{_GUI}{saveBtn}->set_label(_t('_Save'));
+        $$self{_GUI}{saveBtn}->set_tooltip_text(_t('Save your configuration'));
     }
     return 1;
 }

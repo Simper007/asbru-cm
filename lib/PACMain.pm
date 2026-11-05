@@ -5633,7 +5633,7 @@ sub _bulkEdit {
         $w{gui}{"hb$key"} = create_box('horizontal', 0);
         $w{gui}{vboxcommon}->pack_start($w{gui}{"hb$key"}, 0, 1, 0);
 
-        $w{gui}{"cb$key"} = Gtk3::CheckButton->new("Set '$key': ");
+        $w{gui}{"cb$key"} = Gtk3::CheckButton->new(sprintf(_t("Set '%s': "), $key));
         $w{gui}{"hb$key"}->pack_start($w{gui}{"cb$key"}, 0, 1, 0);
         $w{gui}{"cb$key"}->set('can_focus', 0);
 
@@ -5755,7 +5755,7 @@ sub _bulkEdit {
         $w{gui}{"hb$key"} = create_box('horizontal', 0);
         $w{gui}{vboxexpect}->pack_start($w{gui}{"hb$key"}, 0, 1, 0);
 
-        $w{gui}{"cb$key"} = Gtk3::CheckButton->new("Set '$key': ");
+        $w{gui}{"cb$key"} = Gtk3::CheckButton->new(sprintf(_t("Set '%s': "), $key));
         $w{gui}{"hb$key"}->pack_start($w{gui}{"cb$key"}, 0, 1, 0);
         $w{gui}{"cb$key"}->set('can_focus', 0);
 
@@ -5867,12 +5867,12 @@ sub _bulkEdit {
         });
     }
 
-    $w{gui}{cbDelHidden} = Gtk3::CheckButton->new("Remove strings checked 'Hide' from the 'Expect' configuration");
+    $w{gui}{cbDelHidden} = Gtk3::CheckButton->new(_t("Remove strings checked 'Hide' from the 'Expect' configuration"));
     $w{gui}{vboxexpect}->pack_start($w{gui}{cbDelHidden}, 0, 1, 0);
     $w{gui}{cbDelHidden}->set_tooltip_text(_t("If checked, every field marked as 'hide' (for example, under 'Expect' TAB) will be erased.\nThis overrides any value set for both 'pass' and 'passphrase'"));
 
     if ($cipher) {
-        $w{gui}{cbCipher} = Gtk3::CheckButton->new("Cipher secure strings");
+        $w{gui}{cbCipher} = Gtk3::CheckButton->new(_t("Cipher secure strings"));
         $w{data}->get_content_area->pack_start($w{gui}{cbCipher}, 0, 1, 0);
         $w{gui}{cbCipher}->set_tooltip_text(_t("If checked, every passord-like and field marked as 'hide' (for example, under 'Expect' TAB) will be ciphered.\nThis may cause incompatibilities when importing from a server other than this."));
     }

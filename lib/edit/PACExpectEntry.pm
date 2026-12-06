@@ -655,7 +655,7 @@ sub _buildExpect {
             label => _t('<command prompt>'),
             tooltip => _t('Expect for a sting matching a COMMAND PROMPT (as defined under "Preferences")'),
             stockicon => 'asbru-prompt',
-            code => sub {$w{expect}->insert_text(_t('<command prompt>'), -1, $w{expect}->get_position);}
+            code => sub {$w{expect}->insert_text('<command prompt>', -1, $w{expect}->get_position);}
         });
 
         # Populate with user defined variables

@@ -1902,7 +1902,7 @@ msgstr "Принудительно использовать выбранный �
 
 #: lib/PACPCC.pm:312
 msgid "Clea_r"
-msgstr "Очистить"
+msgstr "_Очистить"
 
 #: lib/PACPCC.pm:313
 msgid "Clear out all the data from the edit box"

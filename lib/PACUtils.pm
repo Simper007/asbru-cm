@@ -514,7 +514,7 @@ sub _splash {
     if ($show) {
         $WINDOWSPLASH{_GUI}->show_all();
         $WINDOWSPLASH{_GUI}->present();
-        while (Gtk3::events_pending) {
+        while (Gtk3::events_pending()) {
             Gtk3::main_iteration();
         }
     } else {
@@ -3464,7 +3464,7 @@ sub _wakeOnLan {
     # Try some net movement to resolve remote host's MAC address
     if ($ip && ($mac eq '00:00:00:00:00:00')) {
         $w{window}{gui}{table}->set_sensitive(0);
-        while (Gtk3::events_pending) {
+        while (Gtk3::events_pending()) {
             Gtk3::main_iteration;
         }
     my $default_ping_port = $ENV{ASBRU_PING_PORT} // 22;
@@ -3498,7 +3498,7 @@ sub _wakeOnLan {
             }
             $_[0]->set_sensitive($w{window}{gui}{entrymac}->get_chars(0, -1) =~ /^[\da-fA-F]{2}[:-][\da-fA-F]{2}[:-][\da-fA-F]{2}[:-][\da-fA-F]{2}[:-][\da-fA-F]{2}[:-][\da-fA-F]{2}$/go ? 1 : 0);
         });
-        while (Gtk3::events_pending) {
+        while (Gtk3::events_pending()) {
             Gtk3::main_iteration;
         }
     } elsif (! $ip) {

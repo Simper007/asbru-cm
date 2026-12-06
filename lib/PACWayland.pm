@@ -171,7 +171,7 @@ sub wayland_get_portal_interfaces {
 sub wayland_create_file_dialog {
     my ($parent_window, $title, $action, $filters) = @_;
     
-    $title //= 'Select File';
+    $title //= PACUtils::_t('Select File');
     $action //= 'open';  # open, save, select_folder
     $filters //= [];
     
@@ -201,11 +201,11 @@ sub _create_portal_file_dialog {
     
     # Convert action to portal format
     if ($action eq 'save') {
-        $options->{accept_label} = 'Save';
+        $options->{accept_label} = PACUtils::_t('Save');
     } elsif ($action eq 'select_folder') {
         $options->{directory} = 1;
     } else {
-        $options->{accept_label} = 'Open';
+        $options->{accept_label} = PACUtils::_t('Open');
     }
     
     # Add filters if provided
@@ -235,24 +235,24 @@ sub _create_gtk_file_dialog {
                 $title,
                 $parent_window,
                 'save',
-                'Cancel' => 'cancel',
-                'Save' => 'accept'
+                PACUtils::_t('Cancel') => 'cancel',
+                PACUtils::_t('Save') => 'accept'
             );
         } elsif ($action eq 'select_folder') {
             $dialog = Gtk4::FileChooserDialog->new(
                 $title,
                 $parent_window,
                 'select-folder',
-                'Cancel' => 'cancel',
-                'Select' => 'accept'
+                PACUtils::_t('Cancel') => 'cancel',
+                PACUtils::_t('Select') => 'accept'
             );
         } else {
             $dialog = Gtk4::FileChooserDialog->new(
                 $title,
                 $parent_window,
                 'open',
-                'Cancel' => 'cancel',
-                'Open' => 'accept'
+                PACUtils::_t('Cancel') => 'cancel',
+                PACUtils::_t('Open') => 'accept'
             );
         }
     } else {
@@ -266,7 +266,7 @@ sub _create_gtk_file_dialog {
             $gtk_action
         );
         # Custom buttons (avoid stock icons)
-        require PACIcons; my $btn_cancel = Gtk3::Button->new(); $btn_cancel->set_image(PACIcons::icon_image('cancel','gtk-cancel')); $btn_cancel->set_always_show_image(1); $btn_cancel->set_label('Cancel'); my $btn_accept = Gtk3::Button->new(); if ($action eq 'save') { $btn_accept->set_image(PACIcons::icon_image('save','gtk-save')); $btn_accept->set_label('Save'); } elsif ($action eq 'select_folder') { $btn_accept->set_image(PACIcons::icon_image('ok','gtk-open')); $btn_accept->set_label('Select'); } else { $btn_accept->set_image(PACIcons::icon_image('ok','gtk-open')); $btn_accept->set_label('Open'); } $btn_accept->set_always_show_image(1); $dialog->add_action_widget($btn_cancel,'cancel'); $dialog->add_action_widget($btn_accept,'accept');
+        require PACIcons; my $btn_cancel = Gtk3::Button->new(); $btn_cancel->set_image(PACIcons::icon_image('cancel','gtk-cancel')); $btn_cancel->set_always_show_image(1); $btn_cancel->set_label(PACUtils::_t('Cancel')); my $btn_accept = Gtk3::Button->new(); if ($action eq 'save') { $btn_accept->set_image(PACIcons::icon_image('save','gtk-save')); $btn_accept->set_label(PACUtils::_t('Save')); } elsif ($action eq 'select_folder') { $btn_accept->set_image(PACIcons::icon_image('ok','gtk-open')); $btn_accept->set_label(PACUtils::_t('Select')); } else { $btn_accept->set_image(PACIcons::icon_image('ok','gtk-open')); $btn_accept->set_label(PACUtils::_t('Open')); } $btn_accept->set_always_show_image(1); $dialog->add_action_widget($btn_cancel,'cancel'); $dialog->add_action_widget($btn_accept,'accept');
     }
     
     # Add filters

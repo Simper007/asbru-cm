@@ -438,7 +438,7 @@ sub _buildExpect {
 
         # Copy
         push(@exec_menu_items, {
-            label => 'Copy',
+            label => _t('Copy'),
             logical_icon => 'copy_action', stockicon => 'gtk-copy',
             sensitive => ($w{active}->get_active()),
             code => sub {
@@ -460,7 +460,7 @@ sub _buildExpect {
         });
         # Cut
         push(@exec_menu_items, {
-            label => 'Cut',
+            label => _t('Cut'),
             logical_icon => 'cut_action', stockicon => 'gtk-cut',
             sensitive => ($w{active}->get_active()),
             code => sub {
@@ -486,7 +486,7 @@ sub _buildExpect {
         });
         # Paste ?
         push(@exec_menu_items, {
-            label => 'Paste',
+            label => _t('Paste'),
             logical_icon => 'paste_action', stockicon => 'gtk-paste',
             sensitive => (defined $self->{_COPY_EXPECT}),
             code => sub {
@@ -509,7 +509,7 @@ sub _buildExpect {
         push(@exec_menu_items, {separator => 1});
         # Delete
         push(@exec_menu_items, {
-            label => 'Delete',
+            label => _t('Delete'),
             logical_icon => 'delete_action', stockicon => 'gtk-delete',
             code => sub {
                 $$self{cfg} = $self->get_cfg();
@@ -655,7 +655,7 @@ sub _buildExpect {
             label => _t('<command prompt>'),
             tooltip => _t('Expect for a sting matching a COMMAND PROMPT (as defined under "Preferences")'),
             stockicon => 'asbru-prompt',
-            code => sub {$w{expect}->insert_text('<command prompt>', -1, $w{expect}->get_position);}
+            code => sub {$w{expect}->insert_text(_t('<command prompt>'), -1, $w{expect}->get_position);}
         });
 
         # Populate with user defined variables
@@ -692,8 +692,8 @@ sub _buildExpect {
 
         # Populate with <CMD:*> special string
         push(@menu_items, {
-            label => 'Use a command output as value',
-            tooltip => 'The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value',
+            label => _t('Use a command output as value'),
+            tooltip => _t('The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value'),
             logical_icon => 'execute_action', stockicon => 'gtk-execute',
             code => sub {
                 my $pos = $w{expect}->get_property('cursor_position');
@@ -785,8 +785,8 @@ sub _buildExpect {
 
         # Populate with <ASK:#> special string
         push(@menu_items, {
-            label => 'Interactive user input',
-            tooltip => 'User will be prompted to provide a value with a text box (free data type)',
+            label => _t('Interactive user input'),
+            tooltip => _t('User will be prompted to provide a value with a text box (free data type)'),
             logical_icon => 'question_action', stockicon => 'gtk-dialog-question',
             code => sub {
                 my $pos = $w{send}->get_property('cursor_position');
@@ -797,8 +797,8 @@ sub _buildExpect {
 
         # Populate with <ASK:*|> special string
         push(@menu_items, {
-            label => 'Interactive user choose from list',
-            tooltip => 'User will be prompted to choose a value form a user defined list separated with "|" (pipes without quotes)',
+            label => _t('Interactive user choose from list'),
+            tooltip => _t('User will be prompted to choose a value form a user defined list separated with "|" (pipes without quotes)'),
             logical_icon => 'question_action', stockicon => 'gtk-dialog-question',
             code => sub {
                 my $pos = $w{send}->get_property('cursor_position');
@@ -809,8 +809,8 @@ sub _buildExpect {
 
         # Populate with <CMD:*> special string
         push(@menu_items, {
-            label => 'Use a command output as value',
-            tooltip => 'The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value',
+            label => _t('Use a command output as value'),
+            tooltip => _t('The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value'),
             logical_icon => 'execute_action', stockicon => 'gtk-execute',
             code => sub {
                 my $pos = $w{send}->get_property('cursor_position');

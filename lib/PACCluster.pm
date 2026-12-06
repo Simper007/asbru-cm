@@ -247,7 +247,7 @@ sub _initGUI {
     my $vbox0 = Gtk3::VBox->new(0, 0);
     $$self{_WINDOWCLUSTER}{main}->add($vbox0);
 
-    $vbox0->pack_start(PACUtils::_createBanner('asbru-cluster.svg', 'Cluster Management') , 0, 1, 0);
+    $vbox0->pack_start(PACUtils::_createBanner('asbru-cluster.svg', _t('Cluster Management')) , 0, 1, 0);
 
     # Create a notebook widget
     $$self{_WINDOWCLUSTER}{nb} = Gtk3::Notebook->new;
@@ -467,7 +467,7 @@ sub _initGUI {
     $$self{_WINDOWCLUSTER}{renCluster1} = Gtk3::Button->new;
     $hbuttonbox1clu->add($$self{_WINDOWCLUSTER}{renCluster1});
     $$self{_WINDOWCLUSTER}{renCluster1}->set_image(Gtk3::Image->new_from_icon_name('document-edit', 'button'));
-    $$self{_WINDOWCLUSTER}{renCluster1}->set_label('Rename');
+    $$self{_WINDOWCLUSTER}{renCluster1}->set_label(_t('Rename'));
     $$self{_WINDOWCLUSTER}{renCluster1}->set('can-focus' => 0);
 
     $$self{_WINDOWCLUSTER}{delCluster1} = Gtk3::Button->new();
@@ -527,7 +527,7 @@ sub _initGUI {
     $$self{_WINDOWCLUSTER}{renAC} = Gtk3::Button->new;
     $hboxaclistbtns->add($$self{_WINDOWCLUSTER}{renAC});
     $$self{_WINDOWCLUSTER}{renAC}->set_image(PACIcons::icon_image('edit','document-edit'));
-    $$self{_WINDOWCLUSTER}{renAC}->set_label('Rename');
+    $$self{_WINDOWCLUSTER}{renAC}->set_label(_t('Rename'));
     $$self{_WINDOWCLUSTER}{renAC}->set('can-focus' => 0);
 
     $$self{_WINDOWCLUSTER}{delAC} = Gtk3::Button->new();
@@ -578,11 +578,11 @@ sub _initGUI {
 
     $$self{_WINDOWCLUSTER}{btnCheckAC} = Gtk3::Button->new;
     $$self{_WINDOWCLUSTER}{btnCheckAC}->set_image(PACIcons::icon_image('search','system-search'));
-    $$self{_WINDOWCLUSTER}{btnCheckAC}->set_label('Check Auto Cluster conditions');
+    $$self{_WINDOWCLUSTER}{btnCheckAC}->set_label(_t('Check Auto Cluster conditions'));
     $$self{_WINDOWCLUSTER}{btnCheckAC}->set('can-focus', 0);
     $vboxacprops->pack_start($$self{_WINDOWCLUSTER}{btnCheckAC} , 1, 1, 5);
 
-    $$self{_WINDOWCLUSTER}{buttonPCC} = Gtk3::Button->new_with_mnemonic('_Power Cluster Controller');
+    $$self{_WINDOWCLUSTER}{buttonPCC} = Gtk3::Button->new_with_mnemonic(_t('_Power Cluster Controller'));
     $$self{_WINDOWCLUSTER}{buttonPCC}->set_image(PACIcons::icon_image('cluster','applications-system'));
     $vbox0->pack_start($$self{_WINDOWCLUSTER}{buttonPCC}, 0, 1, 5);
 
@@ -1357,8 +1357,8 @@ sub _setupCallbacks {
         );
         $windowConfirm->set_markup(sprintf(_t('Terminals matching Auto Cluster <b>%s</b> conditions:'), $cluster) . $cond);
         $windowConfirm->set_icon_name('asbru-app-big');
-        $windowConfirm->set_title("$APPNAME (v$APPVERSION) : Auto Cluster matching");
-    require PACIcons; my $btn_ok = Gtk3::Button->new(); $btn_ok->set_image(PACIcons::icon_image('ok','gtk-ok')); $btn_ok->set_always_show_image(1); $btn_ok->set_label('OK'); $windowConfirm->add_action_widget($btn_ok,'ok');
+        $windowConfirm->set_title(sprintf(_t('%s (v%s) : Auto Cluster matching'), $APPNAME, $APPVERSION));
+    require PACIcons; my $btn_ok = Gtk3::Button->new(); $btn_ok->set_image(PACIcons::icon_image('ok','gtk-ok')); $btn_ok->set_always_show_image(1); $btn_ok->set_label(_t('OK')); $windowConfirm->add_action_widget($btn_ok,'ok');
         $windowConfirm->set_size_request(640, 400);
 
         my $hboxjarl = Gtk3::HBox->new(0, 0);

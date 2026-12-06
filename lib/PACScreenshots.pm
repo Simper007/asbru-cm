@@ -168,7 +168,7 @@ sub _buildScreenshotsGUI {
     $w{btnadd}->set('can_focus', 0);
 
     $w{hboxbtnadd}->pack_start(PACIcons::icon_image('add_row','list-add'), 0, 1, 5);
-    $w{hboxbtnadd}->pack_start(Gtk3::Label->new("Add\nScreenshot"), 0, 1, 5);
+    $w{hboxbtnadd}->pack_start(Gtk3::Label->new(_t("Add\nScreenshot")), 0, 1, 5);
 
 
     $w{bbox}->add($w{btnadd});
@@ -180,7 +180,7 @@ sub _buildScreenshotsGUI {
     $w{btnopenfolder}->set('can_focus', 0);
 
     $w{hboxbtnopenfolder}->pack_start(PACIcons::icon_image('folder','document-open'), 0, 1, 5);
-    $w{hboxbtnopenfolder}->pack_start(Gtk3::Label->new("Open Folder"), 0, 1, 5);
+    $w{hboxbtnopenfolder}->pack_start(Gtk3::Label->new(_t("Open Folder")), 0, 1, 5);
 
 
     $w{bbox}->add($w{btnopenfolder});
@@ -283,7 +283,7 @@ sub _buildScreenshots {
         } elsif ($event->button eq 3) {
             my @screenshot_menu_items;
             push(@screenshot_menu_items, {
-                label => 'Change Screenshot file...',
+                label => _t('Change Screenshot file...'),
                 logical_icon => 'edit', stockicon => 'gtk-edit',
                 code => sub {
                     my $file = $self->_chooseScreenshot;
@@ -305,11 +305,11 @@ sub _buildScreenshots {
                     $new_file =~ s/\s+/_/go;
 
                     my $dialog = Gtk3::FileChooserDialog->new(
-                        'Select file to save screenshot',
+                        _t('Select file to save screenshot'),
                         undef,
                         'select-folder'
                     );
-                    require PACIcons; my $btn_cancel = Gtk3::Button->new(); $btn_cancel->set_image(PACIcons::icon_image('cancel','gtk-cancel')); $btn_cancel->set_always_show_image(1); $btn_cancel->set_label('Cancel'); my $btn_ok = Gtk3::Button->new(); $btn_ok->set_image(PACIcons::icon_image('ok','gtk-ok')); $btn_ok->set_always_show_image(1); $btn_ok->set_label('OK'); $dialog->add_action_widget($btn_cancel,'cancel'); $dialog->add_action_widget($btn_ok,'ok');
+                    require PACIcons; my $btn_cancel = Gtk3::Button->new(); $btn_cancel->set_image(PACIcons::icon_image('cancel','gtk-cancel')); $btn_cancel->set_always_show_image(1); $btn_cancel->set_label(_t('Cancel')); my $btn_ok = Gtk3::Button->new(); $btn_ok->set_image(PACIcons::icon_image('ok','gtk-ok')); $btn_ok->set_always_show_image(1); $btn_ok->set_label(_t('OK')); $dialog->add_action_widget($btn_cancel,'cancel'); $dialog->add_action_widget($btn_ok,'ok');
                     $dialog->set_action('GTK_FILE_CHOOSER_ACTION_SAVE');
                     $dialog->set_do_overwrite_confirmation(1);
                     $dialog->set_current_folder($ENV{'HOME'});
@@ -355,11 +355,11 @@ sub _chooseScreenshot {
     my $self = shift;
 
     my $filter_images = Gtk3::FileFilter->new();
-    $filter_images->set_name('Images');
+    $filter_images->set_name(_t('Images'));
     $filter_images->add_pixbuf_formats;
 
     my $dialog = Gtk3::FileChooserDialog->new(
-        'Choose Screenshot',
+        _t('Choose Screenshot'),
         $$self{_GUI}{main},
         'GTK_FILE_CHOOSER_ACTION_OPEN',
         'gtk-cancel', 'GTK_RESPONSE_CANCEL',
@@ -426,7 +426,7 @@ sub _showImage {
     my $sh = $screen->get_height;
 
     my $window = Gtk3::Dialog->new_with_buttons(
-        "$APPNAME (v$APPVERSION) : Screenshot '$file'",
+        sprintf(_t("%s (v%s) : Screenshot '%s'"), $APPNAME, $APPVERSION, $file),
         $PACMain::FUNCS{_MAIN}{_GUI}{main},
         'GTK_DIALOG_DESTROY_WITH_PARENT',
         'gtk-close' => 'close',

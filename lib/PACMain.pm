@@ -213,7 +213,7 @@ sub new {
     $_NO_SPLASH ||= $$self{_APP}->get_is_remote;
 
     # Show splash-screen while loading
-    PACUtils::_splash(1, PACUtils::emoji('🚀 ') . "Starting $PACUtils::APPNAME (v$PACUtils::APPVERSION)" . PACUtils::emoji(' ✨'), ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
+    PACUtils::_splash(1, PACUtils::emoji('🚀 ') . sprintf(_t('Starting %s (v%s)...'), $PACUtils::APPNAME, $PACUtils::APPVERSION) . PACUtils::emoji(' ✨'), ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
     $self->{_START_TS} = time;
     $self->{_PROFILE} = [];
     push @{$self->{_PROFILE}}, sprintf('[%0.3f] start:new()', 0.0);
@@ -244,7 +244,7 @@ sub new {
     }
 
     # Read the config/connections file...
-    PACUtils::_splash(1, "📖 Reading config...", ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
+    PACUtils::_splash(1, PACUtils::emoji('📖 ') . _t('Reading config...'), ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
     my $t0 = time; _readConfiguration($self); my $dt = time - $t0; push @{$self->{_PROFILE}}, sprintf('[%0.3f] config loaded', $dt);
 
     # Set conflictive layout options as early as possible
@@ -416,8 +416,8 @@ sub new {
         my $pass;
         grep({ if (/^--password=(.+)$/) { $pass = $1; } } @{ $$self{_OPTS} });
         if (!defined $pass) {
-            PACUtils::_splash(1, "🔐 Waiting for password...", $PAC_START_PROGRESS, $PAC_START_TOTAL);
-            $pass = _wEnterValue(undef, 'GUI Password Protection', 'Please, enter GUI Password...', undef, 0, 'asbru-protected');
+            PACUtils::_splash(1, PACUtils::emoji('🔐 ') . _t('Waiting for password...'), $PAC_START_PROGRESS, $PAC_START_TOTAL);
+            $pass = _wEnterValue(undef, _t('GUI Password Protection'), _t('Please, enter GUI Password...'), undef, 0, 'asbru-protected');
         }
         if (!defined $pass) {
             exit 0;
@@ -613,20 +613,20 @@ sub start {
     }
 
     # Build the GUI (only first invocation reaches here due to $STARTED latch)
-    PACUtils::_splash(1, "🎨 Building GUI...", ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
+    PACUtils::_splash(1, PACUtils::emoji('🎨 ') . _t('Building GUI...'), ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
     if (!$self->_initGUI()) {
         _splash(0);
         return 0;
     }
 
     # Build the Tree with the connections list
-    PACUtils::_splash(1, PACUtils::emoji('🔗 ') . "Loading Connections...", ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
+    PACUtils::_splash(1, PACUtils::emoji('🔗 ') . _t('Loading Connections...'), ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
     $self->_loadTreeConfiguration('__PAC__ROOT__');
 
     # Enable tray menu
     $FUNCS{_TRAY}->set_tray_menu();
 
-    PACUtils::_splash(1, PACUtils::emoji('✨ ') . "Finalizing...", ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
+    PACUtils::_splash(1, PACUtils::emoji('✨ ') . _t('Finalizing...'), ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
 
     $STARTED = 1; # Mark successful initialization
 
@@ -942,7 +942,7 @@ sub _initGUI {
 
     @{$$self{_GUI}{treeConnections}{'data'}}=(
         {
-            value => [ $GROUPICON_ROOT, $self->__treeBuildNodeName('__PAC__ROOT__', 'My Connections'), '__PAC__ROOT__' ],
+            value => [ $GROUPICON_ROOT, $self->__treeBuildNodeName('__PAC__ROOT__', _t('My Connections')), '__PAC__ROOT__' ],
             children => []
         }
     );
@@ -957,25 +957,25 @@ sub _initGUI {
     $$self{_GUI}{_hboxSearch} = create_box('horizontal', 0);
     $$self{_GUI}{_vboxSearch}->pack_start($$self{_GUI}{_hboxSearch}, 0, 1, 0);
 
-    $$self{_GUI}{_btnPrevSearch} = create_button('Previous');
+    $$self{_GUI}{_btnPrevSearch} = create_button(_t('Previous'));
     $$self{_GUI}{_btnPrevSearch}->set_image(PACIcons::icon_image('previous','gtk-media-previous'));
     $$self{_GUI}{_hboxSearch}->pack_start($$self{_GUI}{_btnPrevSearch}, 0, 1, 0);
     $$self{_GUI}{_btnPrevSearch}->set('can_focus', 0);
     $$self{_GUI}{_btnPrevSearch}->set_sensitive(0);
 
-    $$self{_GUI}{_btnNextSearch} = create_button('Next');
+    $$self{_GUI}{_btnNextSearch} = create_button(_t('Next'));
     $$self{_GUI}{_btnNextSearch}->set_image(PACIcons::icon_image('next','gtk-media-next'));
     $$self{_GUI}{_hboxSearch}->pack_start($$self{_GUI}{_btnNextSearch}, 0, 1, 0);
     $$self{_GUI}{_btnNextSearch}->set('can_focus', 0);
     $$self{_GUI}{_btnNextSearch}->set_sensitive(0);
 
-    $$self{_GUI}{_rbSearchName} = create_radio_button(undef, 'Name');
+    $$self{_GUI}{_rbSearchName} = create_radio_button(undef, _t('Name'));
     $$self{_GUI}{_rbSearchName}->set('can-focus', 0);
     $$self{_GUI}{_vboxSearch}->pack_start($$self{_GUI}{_rbSearchName}, 0, 1, 0);
-    $$self{_GUI}{_rbSearchHost} = create_radio_button($$self{_GUI}{_rbSearchName}, 'IP / Host');
+    $$self{_GUI}{_rbSearchHost} = create_radio_button($$self{_GUI}{_rbSearchName}, _t('IP / Host'));
     $$self{_GUI}{_rbSearchHost}->set('can-focus', 0);
     $$self{_GUI}{_vboxSearch}->pack_start($$self{_GUI}{_rbSearchHost}, 0, 1, 0);
-    $$self{_GUI}{_rbSearchDesc} = create_radio_button($$self{_GUI}{_rbSearchName}, 'Description');
+    $$self{_GUI}{_rbSearchDesc} = create_radio_button($$self{_GUI}{_rbSearchName}, _t('Description'));
     $$self{_GUI}{_rbSearchDesc}->set('can-focus', 0);
     $$self{_GUI}{_vboxSearch}->pack_start($$self{_GUI}{_rbSearchDesc}, 0, 1, 0);
 
@@ -1073,7 +1073,7 @@ sub _initGUI {
     $$self{_GUI}{vboxclu} = create_box('vertical', 0);
 
     if ($$self{_CFG}{'defaults'}{'layout'} ne 'Compact') {
-        $$self{_GUI}{btneditclu} = create_button(' Manage Clusters');
+        $$self{_GUI}{btneditclu} = create_button(_t(' Manage Clusters'));
         $$self{_GUI}{vboxclu}->pack_start($$self{_GUI}{btneditclu}, 0, 1, 0);
     $$self{_GUI}{btneditclu}->set_image(PACIcons::icon_image('group','asbru-cluster-manager2'));
         $$self{_GUI}{btneditclu}->set('can-focus', 0);
@@ -1135,7 +1135,7 @@ sub _initGUI {
     $$self{_GUI}{connSearch}->set_tooltip_text(_t('Start interactive search for connections'));
 
     # Create "Start" button
-    $$self{_GUI}{connExecBtn} = create_button('Connect');
+    $$self{_GUI}{connExecBtn} = create_button(_t('Connect'));
     $$self{_GUI}{hboxsearchstart}->pack_start($$self{_GUI}{connExecBtn}, 1, 1, 0);
     $$self{_GUI}{connExecBtn}->set_image(PACIcons::icon_image('connect','gtk-connect'));
     $$self{_GUI}{connExecBtn}->set('can-focus' => 0);
@@ -1163,7 +1163,7 @@ sub _initGUI {
         $$self{_GUI}{clusterBtn} = create_button();
         $$self{_GUI}{clusterBtn}->get_style_context()->add_class("button-cp");
     } else {
-        $$self{_GUI}{clusterBtn} = create_button('Clusters');
+        $$self{_GUI}{clusterBtn} = create_button(_t('Clusters'));
     }
     $$self{_GUI}{hboxclusters}->pack_start($$self{_GUI}{clusterBtn}, 1, 1, 0);
     $$self{_GUI}{clusterBtn}->set_image(PACIcons::icon_image('group','asbru-cluster-manager2'));
@@ -1174,7 +1174,7 @@ sub _initGUI {
     if ($$self{_CFG}{'defaults'}{'layout'} eq 'Compact') {
         $$self{_GUI}{scriptsBtn} = create_button();
     } else {
-        $$self{_GUI}{scriptsBtn} = create_button('Scripts');
+        $$self{_GUI}{scriptsBtn} = create_button(_t('Scripts'));
     }
     $$self{_GUI}{hboxclusters}->pack_start($$self{_GUI}{scriptsBtn}, 1, 1, 0);
     $$self{_GUI}{scriptsBtn}->set_image(PACIcons::icon_image('text-x-script','asbru-script'));
@@ -1189,7 +1189,7 @@ sub _initGUI {
         $$self{_GUI}{pccBtn} = create_button();
         $$self{_GUI}{pccBtn}->get_style_context()->add_class("button-cp");
     } else {
-        $$self{_GUI}{pccBtn} = create_button('PCC');
+        $$self{_GUI}{pccBtn} = create_button(_t('PCC'));
     }
     $$self{_GUI}{hboxclusters}->pack_start($$self{_GUI}{pccBtn}, 1, 1, 0);
     $$self{_GUI}{pccBtn}->set_image(PACIcons::icon_image('applications-system','gtk-justify-fill'));
@@ -1220,7 +1220,7 @@ sub _initGUI {
     $$self{_GUI}{nbConnectionPanel}->set_tab_pos($$self{_CFG}{'defaults'}{'tabs position'});
 
     my $tablbl = create_box('horizontal', 0);
-    $tablbl->pack_start(create_label('Info '), 0, 1, 0);
+    $tablbl->pack_start(create_label(_t('Info ')), 0, 1, 0);
     # Use current theme's information icon for Info tab
     $$self{_GUI}{_TABIMG} = PACIcons::icon_image('info','dialog-information');
     $tablbl->pack_start($$self{_GUI}{_TABIMG}, 0, 1, 0);
@@ -1248,11 +1248,11 @@ sub _initGUI {
     $$self{_GUI}{descView}->modify_font(Pango::FontDescription::from_string('monospace'));
 
     # Create a frameStatistics for statistics
-    $$self{_GUI}{frameStatistics} = create_frame('STATISTICS ');
+    $$self{_GUI}{frameStatistics} = create_frame(_t('STATISTICS '));
     $$self{_GUI}{frameStatistics}->set_border_width(5);
     $$self{_GUI}{frameStatistics}->set_shadow_type('GTK_SHADOW_NONE');
     $$self{_GUI}{frameStatisticslbl} = create_label();
-    $$self{_GUI}{frameStatisticslbl}->set_markup('<b>STATISTICS</b> ');
+    $$self{_GUI}{frameStatisticslbl}->set_markup(_t('<b>STATISTICS</b> '));
     $$self{_GUI}{frameStatistics}->set_label_widget($$self{_GUI}{frameStatisticslbl});
     $$self{_GUI}{statistics} = $$self{_SCREENSHOTS} = PACStatistics->new();
     $$self{_GUI}{frameStatistics}->add($$self{_GUI}{statistics}->{container});
@@ -1262,11 +1262,11 @@ sub _initGUI {
     $$self{_GUI}{vboxInfo}->pack_start($$self{_GUI}{ebFrameStatistics}, 0, 1, 0);
 
     # Create a frameScreenshot for screenshot
-    $$self{_GUI}{frameScreenshots} = create_frame('SCREENSHOTS ');
+    $$self{_GUI}{frameScreenshots} = create_frame(_t('SCREENSHOTS '));
     $$self{_GUI}{frameScreenshots}->set_border_width(5);
     $$self{_GUI}{frameScreenshots}->set_shadow_type('GTK_SHADOW_NONE');
     $$self{_GUI}{frameScreenshotslbl} = create_label();
-    $$self{_GUI}{frameScreenshotslbl}->set_markup('<b>SCREENSHOTS</b> ');
+    $$self{_GUI}{frameScreenshotslbl}->set_markup(_t('<b>SCREENSHOTS</b> '));
     $$self{_GUI}{frameScreenshots}->set_label_widget($$self{_GUI}{frameScreenshotslbl});
     $$self{_GUI}{screenshots} = $$self{_SCREENSHOTS} = PACScreenshots->new();
     $$self{_GUI}{frameScreenshots}->add($$self{_GUI}{screenshots}->{container});
@@ -1288,7 +1288,7 @@ sub _initGUI {
     $$self{_GUI}{hbuttonbox1}->pack_start($$self{_GUI}{showConnBtn}, 0, 1, 0);
 
     # Create "Wake on LAN" button
-    $$self{_GUI}{wolBtn} = create_button('Wake On Lan');
+    $$self{_GUI}{wolBtn} = create_button(_t('Wake On Lan'));
     $$self{_GUI}{wolBtn}->set_image(PACIcons::icon_image('connect','asbru-wol'));
     $$self{_GUI}{wolBtn}->set_always_show_image(1);
     $$self{_GUI}{wolBtn}->set('can-focus' => 0);
@@ -1326,7 +1326,7 @@ sub _initGUI {
     $$self{_GUI}{configBtn}->set_tooltip_text(_t('Open the general preferences control'));
 
     # Create "Save" button
-    $$self{_GUI}{saveBtn} = create_button('Save');
+    $$self{_GUI}{saveBtn} = create_button(_t('Save'));
     $$self{_GUI}{saveBtn}->set_always_show_image(1);
     $$self{_GUI}{saveBtn}->set_image(PACIcons::icon_image('save','gtk-save'));
     $$self{_GUI}{saveBtn}->set('can-focus' => 0);
@@ -1370,7 +1370,7 @@ sub _initGUI {
     $$self{_GUI}{quitBtn}->set_tooltip_text(_t('Close all terminals and terminate the application'));
 
     # Setup some window properties.
-    $$self{_GUI}{main}->set_title("$APPNAME" . ($$self{_READONLY} ? ' - READ ONLY MODE' : ''));
+    $$self{_GUI}{main}->set_title("$APPNAME" . ($$self{_READONLY} ? ' - ' . _t('READ ONLY MODE') : ''));
     _applyDefaultAppIcon();
     $$self{_GUI}{main}->set_default_size($$self{_GUI}{sw} // 600, $$self{_GUI}{sh} // 480);
     $$self{_GUI}{main}->set_resizable(1);
@@ -2544,7 +2544,7 @@ sub _setupCallbacks {
         if ((scalar(@sel) == 1) && (! $is_group)) {
             $$self{_EDIT}->show($sel[0]);
         } elsif ((scalar(@sel) > 1) || ((scalar(@sel) == 1) && $is_group)) {
-            my ($list, $all) = $self->_bulkEdit("$APPNAME (v$APPVERSION) : Bulk Edit", "Bulk Editing <b>" . scalar(@sel) . "</b> nodes.\nSelect and change the values you want to modify in the list below.\n<b>Only those checked will be affected.</b>\nFor Regular Expressions, <b>Match pattern</b> will substituted with <b>New value</b>,\nmuch like Perl's: <b>s/<span foreground=\"#E60023\">Match pattern</span>/<span foreground=\"#04C100\">New value</span>/g</b>", $is_group);
+            my ($list, $all) = $self->_bulkEdit(sprintf(_t('%s (v%s) : Bulk Edit'), $APPNAME, $APPVERSION), sprintf(_t("Bulk Editing <b>%d</b> nodes.\nSelect and change the values you want to modify in the list below.\n<b>Only those checked will be affected.</b>\nFor Regular Expressions, <b>Match pattern</b> will substituted with <b>New value</b>,\nmuch like Perl's: <b>s/<span foreground=\"#E60023\">Match pattern</span>/<span foreground=\"#04C100\">New value</span>/g</b>"), scalar(@sel)), $is_group);
             if (!defined $list) {
                 return 1;
             }
@@ -3285,9 +3285,9 @@ sub _treeConnections_menu_lite {
     # Edit
     if (scalar(@sel) == 1) {
         push(@tree_menu_items, {
-            label => 'Edit connection',
+            label => _t('Edit connection'),
             logical_icon => 'edit', stockicon => 'gtk-edit',
-            tooltip => "Edit this connection\'s data",
+            tooltip => _t("Edit this connection\'s data"),
             sensitive => $sel[0] ne '__PAC_SHELL__',
             code => sub { $$self{_GUI}{connEditBtn}->clicked(); }
         });
@@ -3295,9 +3295,9 @@ sub _treeConnections_menu_lite {
     # Bulk Edit
     elsif (scalar(@sel) > 1) {
         push(@tree_menu_items, {
-            label => 'Bulk Edit connections...',
+            label => _t('Bulk Edit connections...'),
             logical_icon => 'edit', stockicon => 'gtk-edit',
-            tooltip => "Bulk edit some values of selected connection\'s",
+            tooltip => _t("Bulk edit some values of selected connection\'s"),
             sensitive => 1,
             code => sub { $$self{_GUI}{connEditBtn}->clicked(); }
         });
@@ -3327,7 +3327,7 @@ sub _treeConnections_menu_lite {
     }
     if (scalar(@sel) == 1) {
         push(@tree_menu_items, {
-            label => 'Edit Local Variables',
+            label => _t('Edit Local Variables'),
             logical_icon => 'question_action', stockicon => 'gtk-dialog-question',
             sensitive => ! $with_protected,
             submenu => \@var_submenu
@@ -3363,7 +3363,7 @@ sub _treeConnections_menu_lite {
     if (scalar(@sel) == 1) {
         push(@tree_menu_items, {
 
-            label => 'Start',
+            label => _t('Start'),
             logical_icon => 'execute_action', stockicon => 'gtk-execute',
             sensitive => (scalar(@sel) == 1) && ! ($$self{_CFG}{'environments'}{$sel[0]}{'_is_group'} || $sel[0] eq '__PAC__ROOT__'),
             submenu => \@submenu_nconns
@@ -3374,7 +3374,7 @@ sub _treeConnections_menu_lite {
 
     # Execute clustered
     push(@tree_menu_items, {
-        label => 'Execute in New Cluster...',
+        label => _t('Execute in New Cluster...'),
     logical_icon => 'new', stockicon => 'gtk-new',
         sensitive => scalar @sel >= 1,
         code => sub {
@@ -3424,7 +3424,7 @@ sub _treeConnections_menu_lite {
     }
     if (scalar(keys(%clusters))) {
         push(@tree_menu_items, {
-            label => 'Execute in existing Cluster',
+            label => _t('Execute in existing Cluster'),
             logical_icon => 'add', stockicon => 'gtk-add',
             submenu => \@submenu_cluster
         });
@@ -3460,7 +3460,7 @@ sub _treeConnections_menu {
 
     # Show keyboard shortcuts
     push(@tree_menu_items, {
-        label => "Show Keybindings",
+        label => _t("Show Keybindings"),
     logical_icon => 'help_action', stockicon => 'gtk-help',
         sensitive => 1,
         code => sub {
@@ -3473,7 +3473,7 @@ sub _treeConnections_menu {
 
     # Expand All
     push(@tree_menu_items, {
-        label => 'Expand all',
+        label => _t('Expand all'),
     logical_icon => 'add', stockicon => 'gtk-add',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','expand_all'),
         tooltip => _t('Expand ALL (including sub-nodes)'),
@@ -3482,7 +3482,7 @@ sub _treeConnections_menu {
     });
     # Collapse All
     push(@tree_menu_items, {
-        label => 'Collapse all',
+        label => _t('Collapse all'),
     logical_icon => 'delete_action', stockicon => 'gtk-remove',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','collaps_all'),
         tooltip => _t('Collapse ALL (including sub-nodes)'),
@@ -3504,7 +3504,7 @@ sub _treeConnections_menu {
     # Edit
     if (scalar(@sel) == 1 && (! $$self{_CFG}{'environments'}{$sel[0]}{'_is_group'}) && $sel[0] ne '__PAC__ROOT__') {
         push(@tree_menu_items, {
-            label => "Edit connection$p",
+            label => _t('Edit connection') . $p,
             logical_icon => 'edit', stockicon => 'gtk-edit',
             shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','edit_node'),
             tooltip => _t("Edit this connection\'s data"),
@@ -3515,7 +3515,7 @@ sub _treeConnections_menu {
     # Copy Connection Password
     if ((defined($$self{_CFG}{environments}{$sel[0]}{'pass'}) && $$self{_CFG}{environments}{$sel[0]}{'pass'} ne '') || (defined($$self{_CFG}{environments}{$sel[0]}{'passphrase'}) && $$self{_CFG}{environments}{$sel[0]}{'passphrase'} ne '')) {
         push(@tree_menu_items, {
-            label => 'Copy Password',
+            label => _t('Copy Password'),
             logical_icon => 'copy_action', stockicon => 'gtk-copy',
             shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','copy'),
             sensitive => 1,
@@ -3527,7 +3527,7 @@ sub _treeConnections_menu {
     # Bulk Edit
     if ((scalar(@sel) > 1 || $$self{_CFG}{'environments'}{$sel[0]}{'_is_group'}) && $sel[0] ne '__PAC__ROOT__') {
         push(@tree_menu_items, {
-            label => 'Bulk Edit connections...',
+            label => _t('Bulk Edit connections...'),
             logical_icon => 'edit', stockicon => 'gtk-edit',
             shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','edit_node'),
             tooltip => _t("Bulk edit some values of selected connection\'s"),
@@ -3537,9 +3537,9 @@ sub _treeConnections_menu {
     }
     # Export
     push(@tree_menu_items, {
-        label => 'Export ' . ($sel[0] eq '__PAC__ROOT__' ? 'ALL' : 'SELECTED') . ' connection(s)...',
+        label => $sel[0] eq '__PAC__ROOT__' ? _t('Export ALL connection(s)...') : _t('Export SELECTED connection(s)...'),
     logical_icon => 'save_as', stockicon => 'gtk-save-as',
-        tooltip => 'Export connection(s) to a YAML file',
+        tooltip => _t('Export connection(s) to a YAML file'),
         sensitive =>  scalar @sel >= 1,
         code => sub {
             if ($sel[0] eq '__PAC__ROOT__') {
@@ -3559,9 +3559,9 @@ sub _treeConnections_menu {
     });
     # Import
     push(@tree_menu_items, {
-        label => 'Import connection(s)...',
+        label => _t('Import connection(s)...'),
     logical_icon => 'open', stockicon => 'gtk-open',
-        tooltip => 'Import connection(s) from a file',
+        tooltip => _t('Import connection(s) from a file'),
         sensitive =>  (scalar(@sel) == 1) && ($$self{_CFG}{'environments'}{$sel[0]}{'_is_group'} || $sel[0] eq '__PAC__ROOT__'),
         code => sub { $self->__importNodes }
     });
@@ -3589,7 +3589,7 @@ sub _treeConnections_menu {
     }
     if ((scalar(@sel) == 1) && !($$self{_CFG}{'environments'}{$sel[0]}{'_is_group'} || $sel[0] eq '__PAC__ROOT__')) {
         push(@tree_menu_items, {
-            label => 'Edit Local Variables',
+            label => _t('Edit Local Variables'),
             logical_icon => 'question_action', stockicon => 'gtk-dialog-question',
             sensitive => ! $has_protected_children,
             submenu => \@var_submenu
@@ -3636,7 +3636,7 @@ sub _treeConnections_menu {
     }
     # Rename
     push(@tree_menu_items, {
-        label => 'Rename ' . ($$self{_CFG}{'environments'}{$sel[0]}{'_is_group'} || $sel[0] eq '__PAC__ROOT__' ? 'Group' : 'Connection'),
+        label => ($$self{_CFG}{'environments'}{$sel[0]}{'_is_group'} || $sel[0] eq '__PAC__ROOT__' ? _t('Rename Group') : _t('Rename Connection')),
     logical_icon => 'spell_check', stockicon => 'gtk-spell-check',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections', 'rename'),
         sensitive => (scalar(@sel) == 1) && $sel[0] ne '__PAC__ROOT__' && !$has_protected_children && !$is_protected && !$protected_parent,
@@ -3646,7 +3646,7 @@ sub _treeConnections_menu {
     });
     # Delete
     push(@tree_menu_items, {
-        label => 'Delete...',
+        label => _t('Delete...'),
     logical_icon => 'delete_action', stockicon => 'gtk-delete',
         sensitive => (scalar(@sel) >= 1) && $sel[0] ne '__PAC__ROOT__' && !$has_protected_children && !$is_protected && !$protected_parent,
         code => sub {
@@ -3659,7 +3659,7 @@ sub _treeConnections_menu {
 
     # Clone connection
     push(@tree_menu_items, {
-        label => "Clone connection$p",
+        label => _t('Clone connection') . $p,
     logical_icon => 'copy_action', stockicon => 'gtk-copy',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','clone'),
         sensitive => scalar(@sel) == 1 && $sel[0] ne '__PAC__ROOT__' && !$protected_parent,
@@ -3669,7 +3669,7 @@ sub _treeConnections_menu {
     });
     # Copy
     push(@tree_menu_items, {
-        label => "Copy node$p",
+        label => _t('Copy node') . $p,
     logical_icon => 'copy_action', stockicon => 'gtk-copy',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','copy'),
         sensitive => scalar @sel >= 1 && $sel[0] ne '__PAC__ROOT__',
@@ -3681,7 +3681,7 @@ sub _treeConnections_menu {
     });
     # Cut
     push(@tree_menu_items, {
-        label => "Cut node$p",
+        label => _t('Cut node') . $p,
     logical_icon => 'cut_action', stockicon => 'gtk-cut',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','cut'),
         sensitive => scalar @sel >= 1 && $sel[0] ne '__PAC__ROOT__' && !$is_protected && !$has_protected_children && !$protected_parent,
@@ -3690,7 +3690,7 @@ sub _treeConnections_menu {
         }
     });
     push(@tree_menu_items, {
-        label => "Paste node$p",
+        label => _t('Paste node') . $p,
     logical_icon => 'paste_action', stockicon => 'gtk-paste',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('treeConnections','paste'),
         sensitive => ($clip && scalar @sel == 1 ? 1 : 0) && !$is_protected,
@@ -3733,7 +3733,7 @@ sub _treeConnections_menu {
     }
     if ((scalar(@sel) == 1) && ! ($$self{_CFG}{'environments'}{$sel[0]}{'_is_group'} || $sel[0] eq '__PAC__ROOT__')) {
         push(@tree_menu_items, {
-            label => 'Start',
+            label => _t('Start'),
             logical_icon => 'execute_action', stockicon => 'gtk-execute',
             sensitive => (scalar(@sel) == 1) && ! ($$self{_CFG}{'environments'}{$sel[0]}{'_is_group'} || $sel[0] eq '__PAC__ROOT__'),
             submenu => \@submenu_nconns
@@ -3743,7 +3743,7 @@ sub _treeConnections_menu {
     push(@tree_menu_items, { separator => 1 });
     # Execute clustered
     push(@tree_menu_items, {
-        label => 'Execute in New Cluster...',
+        label => _t('Execute in New Cluster...'),
     logical_icon => 'new', stockicon => 'gtk-new',
         sensitive => ((scalar @sel >= 1) && ($sel[0] ne '__PAC__ROOT__')),
         code => sub {
@@ -3807,7 +3807,7 @@ sub _treeConnections_menu {
     }
     if (scalar(keys(%clusters))) {
         push(@tree_menu_items, {
-            label => 'Execute in existing Cluster',
+            label => _t('Execute in existing Cluster'),
             logical_icon => 'add', stockicon => 'gtk-add',
             submenu => \@submenu_cluster
         });
@@ -3899,7 +3899,7 @@ sub _startCluster {
             push(@idx, [ $uuid, undef, $cluster ]);
         }
     }
-    if ((scalar(@idx) >= 10)&&(!_wConfirm($$self{_GUI}{main}, "Are you sure you want to start <b>" . (scalar(@idx)) . " terminals from cluster '$cluster'</b> ?"))) {
+    if ((scalar(@idx) >= 10)&&(!_wConfirm($$self{_GUI}{main}, sprintf(_t("Are you sure you want to start <b>%d</b> terminals from cluster '%s'?"), scalar(@idx), $cluster)))) {
         return 1;
     } elsif (!@idx) {
         _wMessage($$self{_GUI}{main}, sprintf(_t('Cluster <b>%s</b> contains no elements'), $cluster));
@@ -3989,7 +3989,7 @@ sub _launchTerminals {
     # BUGFIX 2025-08: incorrect scalar dereference caused 'Not a SCALAR reference' when invoking start()
     # $t is a blessed HASH ref (PACTerminal). Using $$t->start attempts to dereference as SCALAR.
     if (!$t->start($keys_buffer)) {
-            _wMessage($$self{_GUI}{main}, __("ERROR: Could not start terminal '$$self{_CFG}{environments}{ $$t{_UUID} }{title}':\n$$t{ERROR}"), 1);
+            _wMessage($$self{_GUI}{main}, sprintf(_t("ERROR: Could not start terminal '%s':\n%s"), __($$self{_CFG}{environments}{$$t{_UUID}}{title}), __($$t{ERROR})), 1);
             next;
         }
         my $uuid = $$t{_UUID};
@@ -4316,7 +4316,7 @@ sub _readConfiguration {
      # PENDING: I think we should be able to remove this code
     if ($continue && (! -f "${CFG_FILE}.prev3") && (-f $CFG_FILE)) {
         print STDERR "INFO: Migrating config file to v3...\n";
-        PACUtils::_splash(1, "🔄 $APPNAME (v$APPVERSION):Migrating config...", ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
+        PACUtils::_splash(1, PACUtils::emoji('🔄 ') . sprintf(_t('%s (v%s): Migrating config...'), $APPNAME, $APPVERSION), ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
         $$self{_CFG} = _cfgCheckMigrationV3();
         copy($CFG_FILE, "${CFG_FILE}.prev3") or die "ERROR: Could not copy pre v.3 cfg file '$CFG_FILE' to '$CFG_FILE.prev3': $!";
         nstore($$self{_CFG}, $CFG_FILE_NFREEZE) or die"ERROR: Could not save config file '$CFG_FILE_NFREEZE': $!";
@@ -4350,7 +4350,7 @@ sub _readConfiguration {
     }
 
     # Make some sanity checks
-    $splash and PACUtils::_splash(1, "🔍 $APPNAME (v$APPVERSION):Checking config...", 4, 5);
+    $splash and PACUtils::_splash(1, PACUtils::emoji('🔍 ') . sprintf(_t('%s (v%s): Checking config...'), $APPNAME, $APPVERSION), 4, 5);
     my $pre_override = $$self{_CFG}{'defaults'}{'system icon theme override'};
     _cfgSanityCheck($$self{_CFG});
     # Restore system icon theme override if sanity check discarded it (allow new key persistence)
@@ -4372,7 +4372,7 @@ sub _loadTreeConfiguration {
 
     @{ $$self{_GUI}{treeConnections}{'data'} } =
     ({
-        value => [ $GROUPICON_ROOT, $self->__treeBuildNodeName('__PAC__ROOT__', 'My Connections'), '__PAC__ROOT__' ],
+        value => [ $GROUPICON_ROOT, $self->__treeBuildNodeName('__PAC__ROOT__', _t('My Connections')), '__PAC__ROOT__' ],
         children => []
     });
     foreach my $child (keys %{ $$self{_CFG}{environments}{'__PAC__ROOT__'}{children} }) {
@@ -4588,7 +4588,7 @@ sub _updateGUIWithUUID {
     my $is_root = $uuid eq '__PAC__ROOT__';
 
      if ($is_root) {
-          my $welcome = sprintf(qq|
+          my $welcome = sprintf(_t(qq|
 🌟 Welcome to %s v%s! 🌟
 
 🚀 Modern SSH/Telnet Connection Manager
@@ -4629,11 +4629,11 @@ sub _updateGUIWithUUID {
 ⚡ Fast connection clustering and automation
 
 Start exploring by expanding 'My Connections' in the tree! 🎯
-|, $APPNAME, $APPVERSION);
+|), $APPNAME, $APPVERSION);
           $$self{_GUI}{descBuffer}->set_text(PACUtils::_maybe_strip_emojis($welcome));
     } else {
         if (!$$self{_CFG}{'environments'}{$uuid}{'description'}) {
-            $$self{_CFG}{'environments'}{$uuid}{'description'} = 'Insert your comments for this connection here ...';
+            $$self{_CFG}{'environments'}{$uuid}{'description'} = _t('Insert your comments for this connection here ...');
         }
         $$self{_GUI}{descBuffer}->set_text("$$self{_CFG}{'environments'}{$uuid}{'description'}");
     }
@@ -5384,18 +5384,18 @@ sub __exportNodes {
     my $self = shift;
     my $sel = shift // [ $$self{_GUI}{treeConnections}->_getSelectedUUIDs() ];
 
-    my ($list, $all, $cipher) = $self->_bulkEdit("$APPNAME (v.$APPVERSION) Choose fields to skip during Export phase", "Please, <b>check</b> the fields to be changed during the Export phase\nand put a new (may be empty) value for them.\n<b>Unchecked</b> elements will be exported with their original values.", 0, 'ask for cipher');
+    my ($list, $all, $cipher) = $self->_bulkEdit(sprintf(_t('%s (v%s) Choose fields to skip during Export phase'), $APPNAME, $APPVERSION), _t("Please, <b>check</b> the fields to be changed during the Export phase\nand put a new (may be empty) value for them.\n<b>Unchecked</b> elements will be exported with their original values."), 0, 'ask for cipher');
 
     if (!defined $list) {
         return 0;
     }
 
     my $choose = Gtk3::FileChooserDialog->new(
-        "$APPNAME (v.$APPVERSION) Choose file to Export",
+        sprintf(_t('%s (v%s) Choose file to Export'), $APPNAME, $APPVERSION),
         $$self{_WINDOWCONFIG},
         'GTK_FILE_CHOOSER_ACTION_SAVE',
-        'Export' , 'GTK_RESPONSE_ACCEPT',
-        'Cancel' , 'GTK_RESPONSE_CANCEL',
+        _t('Export') , 'GTK_RESPONSE_ACCEPT',
+        _t('Cancel') , 'GTK_RESPONSE_CANCEL',
     );
     $choose->set_do_overwrite_confirmation(1);
     $choose->set_current_folder($ENV{'HOME'} // '/tmp');
@@ -5453,11 +5453,11 @@ sub __importNodes {
     my $parent_name = $$self{_CFG}{'environments'}{$sel[0]}{'name'};
 
     my $choose = Gtk3::FileChooserDialog->new(
-        "$APPNAME (v.$APPVERSION) Choose a YAML file to Import",
+        sprintf(_t('%s (v%s) Choose a YAML file to Import'), $APPNAME, $APPVERSION),
         $$self{_WINDOWCONFIG},
         'GTK_FILE_CHOOSER_ACTION_OPEN',
-        'Import' , 'GTK_RESPONSE_ACCEPT',
-        'Cancel' , 'GTK_RESPONSE_CANCEL',
+        _t('Import') , 'GTK_RESPONSE_ACCEPT',
+        _t('Cancel') , 'GTK_RESPONSE_CANCEL',
     );
     $choose->set_do_overwrite_confirmation(1);
     $choose->set_current_folder($ENV{'HOME'} // '/tmp');
@@ -5498,7 +5498,7 @@ sub __importNodes {
         Gtk3::main_iteration() while Gtk3::events_pending();
         @{ $$self{_GUI}{treeConnections}{'data'} } = ();
         @{ $$self{_GUI}{treeConnections}{'data'} } = ({
-            value => [ $GROUPICON_ROOT, $self->__treeBuildNodeName('__PAC__ROOT__', 'My Connections'), '__PAC__ROOT__' ],
+            value => [ $GROUPICON_ROOT, $self->__treeBuildNodeName('__PAC__ROOT__', _t('My Connections')), '__PAC__ROOT__' ],
             children => []
         });
         Gtk3::main_iteration() while Gtk3::events_pending();
@@ -5553,8 +5553,8 @@ sub __importNodes {
 
 sub _bulkEdit {
     my $self = shift;
-    my $title = shift // "$APPNAME (v$APPVERSION) : Bulk Edit";
-    my $label = shift // "Select and change the values you want to modify in the list below.\n<b>Only those checked will be affected.</b>\nFor Regular Expressions, <b>Match pattern</b> will be substituted with <b>New value</b>,\nmuch like Perl's: <b>s/Match pattern/New value/g</b>";
+    my $title = shift // sprintf(_t('%s (v%s) : Bulk Edit'), $APPNAME, $APPVERSION);
+    my $label = shift // _t("Select and change the values you want to modify in the list below.\n<b>Only those checked will be affected.</b>\nFor Regular Expressions, <b>Match pattern</b> will be substituted with <b>New value</b>,\nmuch like Perl's: <b>s/Match pattern/New value/g</b>");
     my $groups = shift // 0;
     my $cipher = shift // 0;
     my %list;
@@ -5567,11 +5567,11 @@ sub _bulkEdit {
     my $btn_ok = Gtk3::Button->new();
     $btn_ok->set_image(PACIcons::icon_image('ok','gtk-ok'));
     $btn_ok->set_always_show_image(1);
-    $btn_ok->set_label('OK');
+    $btn_ok->set_label(_t('OK'));
     my $btn_cancel = Gtk3::Button->new();
     $btn_cancel->set_image(PACIcons::icon_image('cancel','gtk-cancel'));
     $btn_cancel->set_always_show_image(1);
-    $btn_cancel->set_label('Cancel');
+    $btn_cancel->set_label(_t('Cancel'));
     $w{data}->add_action_widget($btn_cancel, 'cancel');
     $w{data}->add_action_widget($btn_ok, 'ok');
 
@@ -5603,7 +5603,7 @@ sub _bulkEdit {
     #$w{gui}{frameAffect} = create_frame(' There are GROUP(S) in the selection. Apply to: ');
     $w{gui}{frameAffect} = create_frame();
     my $lblaffect = create_label();
-    $lblaffect->set_markup(' There are <b>GROUP(S)</b> in the selection. Apply to: ');
+    $lblaffect->set_markup(_t(' There are <b>GROUP(S)</b> in the selection. Apply to: '));
     $w{gui}{frameAffect}->set_label_widget($lblaffect);
     $w{data}->get_content_area->pack_start($w{gui}{frameAffect}, 0, 1, 0);
 
@@ -5612,7 +5612,7 @@ sub _bulkEdit {
 
     $w{gui}{rb1level} = Gtk3::RadioButton->new_with_label(_t('level affected'), _t("1st level children"));
     $w{gui}{vboxaffect}->pack_start($w{gui}{rb1level}, 0, 1, 0);
-    $w{gui}{rballlevel} = create_radio_button($w{gui}{rb1level}, "ALL sub-levels children");
+    $w{gui}{rballlevel} = create_radio_button($w{gui}{rb1level}, _t("ALL sub-levels children"));
     $w{gui}{vboxaffect}->pack_start($w{gui}{rballlevel}, 0, 1, 0);
 
     # Create a vbox for the list os elements to bulk-edit - AI-assisted modernization: Updated for GTK4 compatibility
@@ -5621,7 +5621,7 @@ sub _bulkEdit {
 
     $w{gui}{framecommon} = create_frame();
     my $lblcom = create_label();
-    $lblcom->set_markup(' <b><span foreground="orange">COMMON</span></b> entries: ');
+    $lblcom->set_markup(_t(' <b><span foreground="orange">COMMON</span></b> entries: '));
     $w{gui}{framecommon}->set_label_widget($lblcom);
     $w{data}->get_content_area->pack_start($w{gui}{framecommon}, 0, 1, 0);
 
@@ -5640,20 +5640,20 @@ sub _bulkEdit {
         $w{gui}{"hboxre$key"} = create_box('horizontal', 0);
         $w{gui}{"hb$key"}->pack_start($w{gui}{"hboxre$key"}, 1, 1, 0);
 
-        $w{gui}{"hboxre$key"}->pack_start(create_label('change '), 0, 1, 0);
+        $w{gui}{"hboxre$key"}->pack_start(create_label(_t('change ')), 0, 1, 0);
 
         $w{gui}{"entryWhat$key"} = create_entry();
         $w{gui}{"hboxre$key"}->pack_start($w{gui}{"entryWhat$key"}, 1, 1, 0);
         $w{gui}{"entryWhat$key"}->set_activates_default(1);
         $w{gui}{"entryWhat$key"}->hide();
 
-        $w{gui}{"hboxre$key"}->pack_start(create_label(' with '), 0, 1, 0);
+        $w{gui}{"hboxre$key"}->pack_start(create_label(_t(' with ')), 0, 1, 0);
 
         $w{gui}{"entry$key"} = create_entry();
         $w{gui}{"hb$key"}->pack_start($w{gui}{"entry$key"}, 1, 1, 0);
         $w{gui}{"entry$key"}->set_activates_default(1);
 
-        $w{gui}{"cbRE$key"} = create_check_button('RegExp');
+        $w{gui}{"cbRE$key"} = create_check_button(_t('RegExp'));
         $w{gui}{"hb$key"}->pack_start($w{gui}{"cbRE$key"}, 0, 1, 0);
         $w{gui}{"cbRE$key"}->set('can_focus', 0);
         $w{gui}{"cbRE$key"}->set_active(1);
@@ -5743,7 +5743,7 @@ sub _bulkEdit {
 
     $w{gui}{frameExpect} = create_frame();
     my $lblexp = create_label();
-    $lblexp->set_markup(' <b><span foreground="orange">EXPECT</span></b> entries: ');
+    $lblexp->set_markup(_t(' <b><span foreground="orange">EXPECT</span></b> entries: '));
     $w{gui}{frameExpect}->set_label_widget($lblexp);
     $w{data}->get_content_area->pack_start($w{gui}{frameExpect}, 0, 1, 0);
 
@@ -5762,20 +5762,20 @@ sub _bulkEdit {
         $w{gui}{"hboxre$key"} = create_box('horizontal', 0);
         $w{gui}{"hb$key"}->pack_start($w{gui}{"hboxre$key"}, 1, 1, 0);
 
-        $w{gui}{"hboxre$key"}->pack_start(create_label('change '), 0, 1, 0);
+        $w{gui}{"hboxre$key"}->pack_start(create_label(_t('change ')), 0, 1, 0);
 
         $w{gui}{"entryWhat$key"} = create_entry();
         $w{gui}{"hboxre$key"}->pack_start($w{gui}{"entryWhat$key"}, 1, 1, 0);
         $w{gui}{"entryWhat$key"}->set_activates_default(1);
         $w{gui}{"entryWhat$key"}->hide();
 
-        $w{gui}{"hboxre$key"}->pack_start(create_label(' with '), 0, 1, 0);
+        $w{gui}{"hboxre$key"}->pack_start(create_label(_t(' with ')), 0, 1, 0);
 
         $w{gui}{"entry$key"} = create_entry();
         $w{gui}{"hb$key"}->pack_start($w{gui}{"entry$key"}, 1, 1, 0);
         $w{gui}{"entry$key"}->set_activates_default(1);
 
-        $w{gui}{"cbRE$key"} = create_check_button('RegExp');
+        $w{gui}{"cbRE$key"} = create_check_button(_t('RegExp'));
         $w{gui}{"hb$key"}->pack_start($w{gui}{"cbRE$key"}, 0, 1, 0);
         $w{gui}{"cbRE$key"}->set('can_focus', 0);
         $w{gui}{"cbRE$key"}->set_active(1);
@@ -5907,7 +5907,7 @@ sub _setCFGChanged {
     my $stat = shift;
 
     if ($$self{_READONLY}) {
-        $$self{_GUI}{saveBtn}->set_label('READ ONLY INSTANCE');
+        $$self{_GUI}{saveBtn}->set_label(_t('READ ONLY INSTANCE'));
         $$self{_GUI}{saveBtn}->set_sensitive(0);
     } elsif ($$self{_CFG}{defaults}{'auto save'}) {
         $$self{_GUI}{saveBtn}->set_label(_t('Auto saving ACTIVE'));

@@ -138,15 +138,15 @@ sub show {
 
     my $title;
     if ($$self{_IS_NEW} eq 'quick') {
-        _($self, 'btnSaveEdit')->set_label('_Start Connection');
+        _($self, 'btnSaveEdit')->set_label(_t('_Start Connection'));
     _($self, 'btnSaveEdit')->set_image(PACIcons::icon_image('quick','system-run'));
-        _($self, 'btnCloseEdit')->set_label('_Cancel Quick connect');
+        _($self, 'btnCloseEdit')->set_label(_t('_Cancel Quick connect'));
     _($self, 'btnCloseEdit')->set_image(PACIcons::icon_image('close','window-close'));
         $title = "Quick Connect : $APPNAME (v$APPVERSION)";
     } else {
-        _($self, 'btnSaveEdit')->set_label('_Save and Close');
+        _($self, 'btnSaveEdit')->set_label(_t('_Save and Close'));
     _($self, 'btnSaveEdit')->set_image(PACIcons::icon_image('save','document-save'));
-        _($self, 'btnCloseEdit')->set_label('_Close without saving');
+        _($self, 'btnCloseEdit')->set_label(_t('_Close without saving'));
     _($self, 'btnCloseEdit')->set_image(PACIcons::icon_image('close','window-close'));
         $title = "Editing '$PACMain::FUNCS{_MAIN}{_CFG}{'environments'}{$$self{_UUID}}{'name'}' : $APPNAME (v$APPVERSION)";
     }

@@ -517,23 +517,23 @@ sub _buildDefaultMenuSpec {
     my $self = shift;
     # Reuse the same entries as _createTrayMenu but as data specs
     my @spec;
-    push @spec, {label => 'Local Shell', on => sub { $PACMain::FUNCS{_MAIN}{_GUI}{shellBtn}->clicked(); }};
+    push @spec, {label => _t('Local Shell'), on => sub { $PACMain::FUNCS{_MAIN}{_GUI}{shellBtn}->clicked(); }};
     push @spec, {sep => 1};
     my $clusters = eval { $self->_menuClusterConnections() } || undef;
     my $favs = eval { $self->_menuFavouriteConnections() } || undef;
     my $tree = eval { $PACMain::FUNCS{_MAIN}{_GUI}{treeConnections}{data} };
     my $connect = eval { $self->_menuAvailableConnections($tree) } || undef;
-    push @spec, {label => 'Clusters', submenu => $clusters} if $clusters;
-    push @spec, {label => 'Favourites', submenu => $favs} if $favs;
-    push @spec, {label => 'Connect to', submenu => $connect} if $connect;
+    push @spec, {label => _t('Clusters'), submenu => $clusters} if $clusters;
+    push @spec, {label => _t('Favourites'), submenu => $favs} if $favs;
+    push @spec, {label => _t('Connect to'), submenu => $connect} if $connect;
     push @spec, {sep => 1};
-    push @spec, {label => 'Preferences...', on => sub { $self->{_MAIN}{_CONFIG}->show(); }};
-    push @spec, {label => 'Clusters...', on => sub { $self->{_MAIN}{_CLUSTER}->show(); }};
-    push @spec, {label => 'PCC', on => sub { $self->{_MAIN}{_PCC}->show(); }};
-    push @spec, {label => 'Show Window', on => sub { $self->{_MAIN}->_showConnectionsList(); }};
+    push @spec, {label => _t('Preferences...'), on => sub { $self->{_MAIN}{_CONFIG}->show(); }};
+    push @spec, {label => _t('Clusters...'), on => sub { $self->{_MAIN}{_CLUSTER}->show(); }};
+    push @spec, {label => _t('PCC'), on => sub { $self->{_MAIN}{_PCC}->show(); }};
+    push @spec, {label => _t('Show Window'), on => sub { $self->{_MAIN}->_showConnectionsList(); }};
     push @spec, {sep => 1};
-    push @spec, {label => 'About', on => sub { $self->{_MAIN}->_showAboutWindow(); }};
-    push @spec, {label => 'Exit', on => sub { $self->{_MAIN}->_quitProgram(); }};
+    push @spec, {label => _t('About'), on => sub { $self->{_MAIN}->_showAboutWindow(); }};
+    push @spec, {label => _t('Exit'), on => sub { $self->{_MAIN}->_quitProgram(); }};
     return \@spec;
 }
 
@@ -664,7 +664,7 @@ sub _createTrayMenu {
     my $menu = Gtk3::Menu->new();
 
     # Local Shell
-    my $shell_item = Gtk3::MenuItem->new_with_label('Local Shell');
+    my $shell_item = Gtk3::MenuItem->new_with_label(_t('Local Shell'));
     $shell_item->signal_connect('activate' => sub {
         $PACMain::FUNCS{_MAIN}{_GUI}{shellBtn}->clicked();
     });
@@ -675,19 +675,19 @@ sub _createTrayMenu {
     $menu->append(Gtk3::SeparatorMenuItem->new());
 
     # Clusters
-    my $clusters_item = Gtk3::MenuItem->new_with_label('Clusters');
+    my $clusters_item = Gtk3::MenuItem->new_with_label(_t('Clusters'));
     my $clusters_submenu = $self->_menuClusterConnections();
     $clusters_item->set_submenu($clusters_submenu) if $clusters_submenu;
     $menu->append($clusters_item);
 
     # Favourites
-    my $favourites_item = Gtk3::MenuItem->new_with_label('Favourites');
+    my $favourites_item = Gtk3::MenuItem->new_with_label(_t('Favourites'));
     my $favourites_submenu = $self->_menuFavouriteConnections();
     $favourites_item->set_submenu($favourites_submenu) if $favourites_submenu;
     $menu->append($favourites_item);
 
     # Connect to
-    my $connect_item = Gtk3::MenuItem->new_with_label('Connect to');
+    my $connect_item = Gtk3::MenuItem->new_with_label(_t('Connect to'));
     my $connect_submenu = $self->_menuAvailableConnections($PACMain::FUNCS{_MAIN}{_GUI}{treeConnections}{data});
     $connect_item->set_submenu($connect_submenu) if $connect_submenu;
     $menu->append($connect_item);
@@ -696,28 +696,28 @@ sub _createTrayMenu {
     $menu->append(Gtk3::SeparatorMenuItem->new());
 
     # Preferences
-    my $prefs_item = Gtk3::MenuItem->new_with_label('Preferences...');
+    my $prefs_item = Gtk3::MenuItem->new_with_label(_t('Preferences...'));
     $prefs_item->signal_connect('activate' => sub {
         $self->{_MAIN}{_CONFIG}->show();
     });
     $menu->append($prefs_item);
 
     # Clusters management
-    my $cluster_mgmt_item = Gtk3::MenuItem->new_with_label('Clusters...');
+    my $cluster_mgmt_item = Gtk3::MenuItem->new_with_label(_t('Clusters...'));
     $cluster_mgmt_item->signal_connect('activate' => sub {
         $self->{_MAIN}{_CLUSTER}->show();
     });
     $menu->append($cluster_mgmt_item);
 
     # PCC
-    my $pcc_item = Gtk3::MenuItem->new_with_label('PCC');
+    my $pcc_item = Gtk3::MenuItem->new_with_label(_t('PCC'));
     $pcc_item->signal_connect('activate' => sub {
         $self->{_MAIN}{_PCC}->show();
     });
     $menu->append($pcc_item);
 
     # Show Window
-    my $show_item = Gtk3::MenuItem->new_with_label('Show Window');
+    my $show_item = Gtk3::MenuItem->new_with_label(_t('Show Window'));
     $show_item->signal_connect('activate' => sub {
         $self->{_MAIN}->_showConnectionsList();
     });
@@ -727,14 +727,14 @@ sub _createTrayMenu {
     $menu->append(Gtk3::SeparatorMenuItem->new());
 
     # About
-    my $about_item = Gtk3::MenuItem->new_with_label('About');
+    my $about_item = Gtk3::MenuItem->new_with_label(_t('About'));
     $about_item->signal_connect('activate' => sub {
         $self->{_MAIN}->_showAboutWindow();
     });
     $menu->append($about_item);
 
     # Exit
-    my $exit_item = Gtk3::MenuItem->new_with_label('Exit');
+    my $exit_item = Gtk3::MenuItem->new_with_label(_t('Exit'));
     $exit_item->signal_connect('activate' => sub {
         $self->{_MAIN}->_quitProgram();
     });

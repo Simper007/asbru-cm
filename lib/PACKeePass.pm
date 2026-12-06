@@ -373,19 +373,19 @@ sub listEntries {
         }
     }
     # Create the dialog window,
-    $w{window}{data} = Gtk3::Dialog->new_with_buttons("KeePassXC Search", $parent, 'modal');
+    $w{window}{data} = Gtk3::Dialog->new_with_buttons(_t('KeePassXC Search'), $parent, 'modal');
     
     # Create dialog buttons with proper formatting
     require PACIcons; 
     my $btn_cancel = Gtk3::Button->new(); 
     $btn_cancel->set_image(PACIcons::icon_image('cancel','gtk-cancel')); 
     $btn_cancel->set_always_show_image(1); 
-    $btn_cancel->set_label('Cancel'); 
+    $btn_cancel->set_label(_t('Cancel'));
     
     my $btn_ok = Gtk3::Button->new(); 
     $btn_ok->set_image(PACIcons::icon_image('ok','gtk-ok')); 
     $btn_ok->set_always_show_image(1); 
-    $btn_ok->set_label('OK'); 
+    $btn_ok->set_label(_t('OK'));
     
     $w{window}{data}->add_action_widget($btn_cancel,'cancel'); 
     $w{window}{data}->add_action_widget($btn_ok,'ok');
@@ -629,7 +629,7 @@ sub _buildKeePassGUI {
     $w{vbox}->pack_start($w{hboxHeader}, 0, 0, 0);
 
     # Option to activate KeePass use (or not)
-    $w{cbUseKeePass} = Gtk3::CheckButton->new('Activate use of a KeePass database file');
+    $w{cbUseKeePass} = Gtk3::CheckButton->new(_t('Activate use of a KeePass database file'));
     $w{cbUseKeePass}->set_margin_top(5);
     $w{cbUseKeePass}->set_margin_bottom(5);
     $w{cbUseKeePass}->set_halign('GTK_ALIGN_START');
@@ -637,7 +637,7 @@ sub _buildKeePassGUI {
 
     # Build modern 'help' button (consistent with main interface standard)
     $w{help} = Gtk3::Button->new();
-    $w{help}->set_tooltip_text('Open Online Help');
+    $w{help}->set_tooltip_text(_t('Open Online Help'));
     $w{help}->set_relief('none');
     $w{help}->set_always_show_image(1);
     $w{help}->set_focus_on_click(0);
@@ -656,7 +656,7 @@ sub _buildKeePassGUI {
 
     # Add modern description text with better formatting
     $w{lblDescription} = Gtk3::Label->new();
-    $w{lblDescription}->set_markup('<i>Ásbrú is using the command line interface of <a href="https://keepassxc.org">KeePassXC</a> to read any KeePass database file and use any entry to automate connection inside Ásbrú.</i>');
+    $w{lblDescription}->set_markup(_t('<i>Ásbrú is using the command line interface of <a href="https://keepassxc.org">KeePassXC</a> to read any KeePass database file and use any entry to automate connection inside Ásbrú.</i>'));
     $w{lblDescription}->set_line_wrap(1);
     $w{lblDescription}->set_line_wrap_mode('PANGO_WRAP_WORD_CHAR');
     $w{lblDescription}->set_xalign(0);
@@ -688,15 +688,15 @@ sub _buildKeePassGUI {
     $w{lblDbFile} = Gtk3::Label->new('Database file:');
     $w{lblDbFile}->set_size_request($width, -1);
     $w{lblDbFile}->set_xalign(0);
-    $w{lblDbFile}->set_markup('<b>Database file:</b>');
+    $w{lblDbFile}->set_markup(_t('<b>Database file:</b>'));
     $w{hboxDbFile}->pack_start($w{lblDbFile}, 0, 0, 0);
 
     $w{fcbKeePassFile} = Gtk3::FileChooserButton->new('Select KeePass database', 'GTK_FILE_CHOOSER_ACTION_OPEN');
     $w{fcbKeePassFile}->set_show_hidden(0);
     $w{hboxDbFile}->pack_start($w{fcbKeePassFile}, 1, 1, 0);
 
-    $w{btnClearPassFile} = Gtk3::Button->new_with_label('Clear');
-    $w{btnClearPassFile}->set_tooltip_text('Clear database file selection');
+    $w{btnClearPassFile} = Gtk3::Button->new_with_label(_t('Clear'));
+    $w{btnClearPassFile}->set_tooltip_text(_t('Clear database file selection'));
     $w{hboxDbFile}->pack_start($w{btnClearPassFile}, 0, 0, 5);
 
     # Master password row
@@ -704,7 +704,7 @@ sub _buildKeePassGUI {
     $w{vboxMain}->pack_start($w{hboxPassword}, 0, 0, 0);
 
     $w{lblPassword} = Gtk3::Label->new();
-    $w{lblPassword}->set_markup('<b>Master Password:</b>');
+    $w{lblPassword}->set_markup(_t('<b>Master Password:</b>'));
     $w{lblPassword}->set_size_request($width, -1);
     $w{lblPassword}->set_xalign(0);
     $w{hboxPassword}->pack_start($w{lblPassword}, 0, 0, 0);
@@ -719,7 +719,7 @@ sub _buildKeePassGUI {
     $w{vboxMain}->pack_start($w{hboxKeyFile}, 0, 0, 0);
 
     $w{lblKeyFile} = Gtk3::Label->new();
-    $w{lblKeyFile}->set_markup('<b>Key file:</b>');
+    $w{lblKeyFile}->set_markup(_t('<b>Key file:</b>'));
     $w{lblKeyFile}->set_size_request($width, -1);
     $w{lblKeyFile}->set_xalign(0);
     $w{hboxKeyFile}->pack_start($w{lblKeyFile}, 0, 0, 0);
@@ -728,8 +728,8 @@ sub _buildKeePassGUI {
     $w{fcbKeePassKeyFile}->set_show_hidden(0);
     $w{hboxKeyFile}->pack_start($w{fcbKeePassKeyFile}, 1, 1, 0);
 
-    $w{btnClearKeyFile} = Gtk3::Button->new_with_label('Clear');
-    $w{btnClearKeyFile}->set_tooltip_text('Clear key file selection');
+    $w{btnClearKeyFile} = Gtk3::Button->new_with_label(_t('Clear'));
+    $w{btnClearKeyFile}->set_tooltip_text(_t('Clear key file selection'));
     $w{hboxKeyFile}->pack_start($w{btnClearKeyFile}, 0, 0, 5);
 
     # Update clear button functionality
@@ -748,18 +748,18 @@ sub _buildKeePassGUI {
     $w{vboxMain}->pack_start($w{hboxCliBinary}, 0, 0, 0);
 
     $w{lblCliBinary} = Gtk3::Label->new();
-    $w{lblCliBinary}->set_markup('<b>CLI Binary:</b>');
+    $w{lblCliBinary}->set_markup(_t('<b>CLI Binary:</b>'));
     $w{lblCliBinary}->set_size_request($width, -1);
     $w{lblCliBinary}->set_xalign(0);
-    $w{lblCliBinary}->set_tooltip_text("Specify the keepassxc-cli binary file to use.\nIf not specified, the system wide keepassxc-cli will be used.");
+    $w{lblCliBinary}->set_tooltip_text(_t("Specify the keepassxc-cli binary file to use.\nIf not specified, the system wide keepassxc-cli will be used."));
     $w{hboxCliBinary}->pack_start($w{lblCliBinary}, 0, 0, 0);
 
     $w{fcbCliFile} = Gtk3::FileChooserButton->new('Select keepassxc-cli binary (optional)', 'GTK_FILE_CHOOSER_ACTION_OPEN');
     $w{fcbCliFile}->set_show_hidden(0);
     $w{hboxCliBinary}->pack_start($w{fcbCliFile}, 1, 1, 0);
 
-    $w{btnClearCliBinary} = Gtk3::Button->new_with_label('Clear');
-    $w{btnClearCliBinary}->set_tooltip_text('Use system wide keepassxc-cli');
+    $w{btnClearCliBinary} = Gtk3::Button->new_with_label(_t('Clear'));
+    $w{btnClearCliBinary}->set_tooltip_text(_t('Use system wide keepassxc-cli'));
     $w{hboxCliBinary}->pack_start($w{btnClearCliBinary}, 0, 0, 5);
 
     # Add signal handler for CLI binary clear button
@@ -790,7 +790,7 @@ sub _buildKeePassGUI {
     $w{frameInfo}->add($w{vboxInfo});
 
     $w{intro_usage} = Gtk3::Label->new();
-    $w{intro_usage}->set_markup("<b>Information about <i>keepassxc-cli</i> currently in use:</b>");
+    $w{intro_usage}->set_markup(_t("<b>Information about <i>keepassxc-cli</i> currently in use:</b>"));
     $w{intro_usage}->set_halign('start');
     $w{vboxInfo}->pack_start($w{intro_usage}, 0, 0, 0);
 

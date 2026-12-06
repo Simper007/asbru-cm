@@ -36,7 +36,7 @@ my %DEFAULT_CONFIG = (
     
     profiles => {
         legacy => {
-            description => 'Legacy compatibility mode with relaxed security',
+            description => _t('Legacy compatibility mode with relaxed security'),
             ssl_verify_certificates => 0,
             ssl_verify_hostname => 0,
             ssl_min_version => 'TLSv1',
@@ -46,7 +46,7 @@ my %DEFAULT_CONFIG = (
         },
         
         standard => {
-            description => 'Standard security with modern TLS',
+            description => _t('Standard security with modern TLS'),
             ssl_verify_certificates => 1,
             ssl_verify_hostname => 1,
             ssl_min_version => 'TLSv1_2',
@@ -56,7 +56,7 @@ my %DEFAULT_CONFIG = (
         },
         
         strict => {
-            description => 'Strict security with certificate pinning',
+            description => _t('Strict security with certificate pinning'),
             ssl_verify_certificates => 1,
             ssl_verify_hostname => 1,
             ssl_min_version => 'TLSv1_3',

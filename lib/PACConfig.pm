@@ -166,7 +166,7 @@ sub _initGUI {
     $$self{_WINDOWCONFIG}->set_icon_name('asbru-app-big');
 
     _($self, 'btnResetDefaults')->set_image(Gtk3::Image->new_from_icon_name('edit-undo', 'button'));
-    _($self, 'btnResetDefaults')->set_label('_Reset to DEFAULT values');
+    _($self, 'btnResetDefaults')->set_label(_t('_Reset to DEFAULT values'));
     foreach my $o ('MO', 'TO') {
         foreach my $t ('BE', 'LF', 'AD') {
             _($self, "linkHelp$o$t")->set_label('');
@@ -284,9 +284,9 @@ sub _initGUI {
     }
     
     _($self, 'btnCfgSetGUIPassword')->set_image(Gtk3::Image->new_from_icon_name('changes-prevent', 'button'));
-    _($self, 'btnCfgSetGUIPassword')->set_label('Set...');
+    _($self, 'btnCfgSetGUIPassword')->set_label(_t('Set...'));
     _($self, 'btnExportYAML')->set_image(Gtk3::Image->new_from_icon_name('document-save-as', 'button'));
-    _($self, 'btnExportYAML')->set_label('Export config...');
+    _($self, 'btnExportYAML')->set_label(_t('Export config...'));
     _($self, 'alignShellOpts')->add(($$self{_SHELL} = PACTermOpts->new())->{container});
     _($self, 'alignGlobalVar')->add(($$self{_VARIABLES} = PACGlobalVarEntry->new())->{container});
     _($self, 'alignCmdRemote')->add(($$self{_CMD_REMOTE} = PACExecEntry->new(undef, undef, 'remote'))->{container});
@@ -759,11 +759,11 @@ sub _exporter {
     my $w;
     if (!$file) {
         my $choose = Gtk3::FileChooserDialog->new(
-            "$APPNAME (v.$APPVERSION) Choose file to Export configuration as '$format'",
+            sprintf(_t("%s (v.%s) Choose file to Export configuration as '%s'"), $APPNAME, $APPVERSION, $format),
             $$self{_WINDOWCONFIG},
             'GTK_FILE_CHOOSER_ACTION_SAVE',
-            'Cancel' , 'GTK_RESPONSE_CANCEL',
-            'Export' , 'GTK_RESPONSE_ACCEPT',
+            _t('Cancel') , 'GTK_RESPONSE_CANCEL',
+            _t('Export') , 'GTK_RESPONSE_ACCEPT',
         );
         $choose->set_do_overwrite_confirmation(1);
         $choose->set_current_folder($ENV{'HOME'} // '/tmp');
@@ -1092,7 +1092,7 @@ sub _updateGUIPreferences {
         if ($parent && !$self->{_force_internal_icons_added}) {
             # Skip if already present (duplicate rebuild)
             unless (_parent_has_child_named($parent,'cbForceInternalIcons')) {
-                my $chk = Gtk3::CheckButton->new_with_label('Force internal icon files (override system icons)');
+                my $chk = Gtk3::CheckButton->new_with_label(_t('Force internal icon files (override system icons)'));
                 $chk->set_name('cbForceInternalIcons');
                 $chk->set_active( $$cfg{'defaults'}{'force_internal_icons'} ? 1 : 0 );
                 PACWidgetUtils::safe_pack_start($parent, $chk, 0,0,4);
@@ -1125,7 +1125,7 @@ sub _updateGUIPreferences {
                 my $themes = _enumerate_system_icon_themes();
                 if (!$themes || !@$themes) {
                     unless (_parent_has_child_named($parent,'lblNoSystemIconThemes')) {
-                    my $lbl = Gtk3::Label->new('No system icon themes found in ~/.local/share/icons or /usr/share/icons');
+                    my $lbl = Gtk3::Label->new(_t('No system icon themes found in ~/.local/share/icons or /usr/share/icons'));
                     $lbl->set_name('lblNoSystemIconThemes');
                     PACWidgetUtils::safe_pack_start($parent, $lbl, 0,0,6);
                     $lbl->show_all();
@@ -1160,10 +1160,10 @@ sub _updateGUIPreferences {
                     }
                 });
                 # Create Preview button (declare before use)
-                my $btn_prev = Gtk3::Button->new_with_label('Preview');
+                my $btn_prev = Gtk3::Button->new_with_label(_t('Preview'));
                 $btn_prev->set_name('btnPreviewSystemIconTheme');
-                eval { $btn_prev->set_tooltip_text('Preview & apply the selected system icon theme now'); };
-                eval { $combo_sys->set_tooltip_text('List of detected system icon themes (from ~/.local/share/icons, /usr/share/icons)'); };
+                eval { $btn_prev->set_tooltip_text(_t('Preview & apply the selected system icon theme now')); };
+                eval { $combo_sys->set_tooltip_text(_t('List of detected system icon themes (from ~/.local/share/icons, /usr/share/icons)')); };
                 $btn_prev->signal_connect(clicked => sub {
                     my $sel = $combo_sys->get_active_text // '';
                     $sel =~ s/^\s+|\s+$//g;
@@ -1173,14 +1173,14 @@ sub _updateGUIPreferences {
                         $$cfg{'defaults'}{'theme'} = 'system';
                         eval { $PACMain::FUNCS{_MAIN}->_setCFGChanged(1); $PACMain::FUNCS{_MAIN}->_saveConfiguration($PACMain::FUNCS{_MAIN}->{_CFG},0); };
                     } else {
-                        _show_theme_warning($self, $sel eq '' ? 'Select a theme first.' : "Theme '$sel' not found.");
+                        _show_theme_warning($self, $sel eq '' ? _t('Select a theme first.') : sprintf(_t("Theme '%s' not found."), $sel));
                     }
                 });
                 unless (_parent_has_child_named($parent,'btnPreviewSystemIconTheme')) { PACWidgetUtils::safe_pack_start($parent, $btn_prev, 0,0,6); }
                 # Refresh button
-                my $btn_refresh = Gtk3::Button->new_with_label('Refresh');
+                my $btn_refresh = Gtk3::Button->new_with_label(_t('Refresh'));
                 $btn_refresh->set_name('btnRefreshSystemIconTheme');
-                eval { $btn_refresh->set_tooltip_text('Re-scan system icon themes (clears 60s cache)'); };
+                eval { $btn_refresh->set_tooltip_text(_t('Re-scan system icon themes (clears 60s cache)')); };
                 $btn_refresh->signal_connect(clicked => sub {
                     $CACHED_ICON_THEMES = undef; $CACHED_ICON_SCAN_TIME = 0;
                     my $themes_new = _enumerate_system_icon_themes();
@@ -1193,7 +1193,7 @@ sub _updateGUIPreferences {
                     foreach my $t (@$themes_new) { $combo_sys->append_text($t); }
                     if (!$themes_new || !@$themes_new) {
                         if (my $par2 = eval { $combo_sys->get_parent }) {
-                            my $lbl2 = Gtk3::Label->new('No system icon themes found in ~/.local/share/icons or /usr/share/icons');
+                            my $lbl2 = Gtk3::Label->new(_t('No system icon themes found in ~/.local/share/icons or /usr/share/icons'));
                             $lbl2->set_name('lblNoSystemIconThemes');
                             PACWidgetUtils::safe_pack_start($par2, $lbl2, 0,0,6); $lbl2->show_all();
                         }
@@ -1548,7 +1548,7 @@ sub _saveConfiguration {
             if ($txt ne '') { $$self{_CFG}{'defaults'}{'system icon theme override'} = $txt; }
             else { delete $$self{_CFG}{'defaults'}{'system icon theme override'}; }
             if ($txt ne '' && !_validate_system_icon_theme($txt)) {
-                _show_theme_warning($self, "Icon theme '$txt' not found (will fall back)." );
+                _show_theme_warning($self, sprintf(_t("Icon theme '%s' not found (will fall back)."), $txt) );
             }
         } else { delete $$self{_CFG}{'defaults'}{'system icon theme override'}; }
     } else {
@@ -1718,7 +1718,7 @@ sub _show_restart_hint {
         $lbl->show_all();
         $self->{_restart_hint_label} = $lbl;
     }
-    $self->{_restart_hint_label}->set_markup('<span foreground="steelblue" size="small">Some icons may require restart to fully update.</span>');
+    $self->{_restart_hint_label}->set_markup(_t('<span foreground="steelblue" size="small">Some icons may require restart to fully update.</span>'));
 }
 
 # After global vars, inject utility (idempotent) to guard duplicate packing
@@ -2131,7 +2131,7 @@ sub _createProgressWindow {
     # Create progress bar
     my $progress_bar = PACCompat::create_progress_bar();
     $progress_bar->set_show_text(1);
-    $progress_bar->set_text("Initializing...");
+    $progress_bar->set_text(_t("Initializing..."));
     $vbox->pack_start($progress_bar, 0, 0, 10);
     
     # Create status label for detailed information

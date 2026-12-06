@@ -489,7 +489,7 @@ sub _buildGUI
     $hbox2->pack_start($w{chNoRemoteCmd}, 1, 1, 0);
     $w{chNoRemoteCmd}->set_tooltip_text(_t('[-N]: Do NOT execute a remote command.  This is useful for just forwarding ports (protocol version 2 only)'));
 
-    $w{chRandomSocksTunnel} = Gtk3::CheckButton->new_with_label('Create random SOCKS tunnel');
+    $w{chRandomSocksTunnel} = Gtk3::CheckButton->new_with_label(_t('Create random SOCKS tunnel'));
     $hbox2->pack_start($w{chRandomSocksTunnel}, 1, 1, 0);
     $w{chRandomSocksTunnel}->set_tooltip_text(_t('Creates a SOCKS tunnel on a random port at connection startup.  Variable SOCKS5_PORT will contain the random port.  You can use it to start local commands and launch any other programs.'));
 

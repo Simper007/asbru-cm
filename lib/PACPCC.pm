@@ -191,7 +191,7 @@ sub _initGUI {
     my $vbox0 = Gtk3::VBox->new(0, 0);
     $$self{_WINDOWPCC}{main}->add($vbox0);
 
-    $vbox0->pack_start(PACUtils::_createBanner('asbru-cluster.svg', 'Power Cluster Controller'), 0, 1, 0);
+    $vbox0->pack_start(PACUtils::_createBanner('asbru-cluster.svg', _t('Power Cluster Controller')), 0, 1, 0);
 
     my $vbox1 = Gtk3::VBox->new(0, 0);
     $vbox0->pack_start($vbox1, 0, 1, 0);
@@ -215,13 +215,13 @@ sub _initGUI {
 
     $$self{_WINDOWPCC}{btnRestartAll} = Gtk3::Button->new_with_mnemonic(_t('_Restart all'));
     $hbox1->pack_start($$self{_WINDOWPCC}{btnRestartAll}, 0, 1, 0);
-    $$self{_WINDOWPCC}{btnRestartAll}->set_tooltip_text("Restart (stop->start) *every* terminal in selected cluster");
+    $$self{_WINDOWPCC}{btnRestartAll}->set_tooltip_text(_t("Restart (stop->start) *every* terminal in selected cluster"));
     $$self{_WINDOWPCC}{btnRestartAll}->set_image(PACIcons::icon_image('refresh','view-refresh'));
     $$self{_WINDOWPCC}{btnRestartAll}->set('can_focus', 0);
 
     $$self{_WINDOWPCC}{btnCloseAll} = Gtk3::Button->new_with_mnemonic(_t('Close _ALL'));
     $hbox1->pack_start($$self{_WINDOWPCC}{btnCloseAll}, 0, 1, 0);
-    $$self{_WINDOWPCC}{btnCloseAll}->set_tooltip_text("Close *every* terminal in selected cluster");
+    $$self{_WINDOWPCC}{btnCloseAll}->set_tooltip_text(_t("Close *every* terminal in selected cluster"));
     $$self{_WINDOWPCC}{btnCloseAll}->set_image(PACIcons::icon_image('close','window-close'));
     $$self{_WINDOWPCC}{btnCloseAll}->set('can_focus', 0);
 
@@ -275,14 +275,14 @@ sub _initGUI {
     my $hbTextBtn = Gtk3::HBox->new(0, 0);
     $$self{_WINDOWPCC}{vboxMultiText}->pack_start($hbTextBtn, 0, 0, 3);
 
-    $$self{_WINDOWPCC}{btnLoadFile} = Gtk3::Button->new_with_mnemonic('_Open');
-    $$self{_WINDOWPCC}{btnLoadFile}->set_tooltip_text('Load a text file');
+    $$self{_WINDOWPCC}{btnLoadFile} = Gtk3::Button->new_with_mnemonic(_t('_Open'));
+    $$self{_WINDOWPCC}{btnLoadFile}->set_tooltip_text(_t('Load a text file'));
     $$self{_WINDOWPCC}{btnLoadFile}->set_image(PACIcons::icon_image('folder','document-open'));
     $$self{_WINDOWPCC}{btnLoadFile}->set('can_focus', 0);
     $hbTextBtn->pack_start($$self{_WINDOWPCC}{btnLoadFile}, 0, 0, 5);
 
-    $$self{_WINDOWPCC}{btnSaveAsFile} = Gtk3::Button->new_with_mnemonic('_Save as...');
-    $$self{_WINDOWPCC}{btnSaveAsFile}->set_tooltip_text('Save as a text file');
+    $$self{_WINDOWPCC}{btnSaveAsFile} = Gtk3::Button->new_with_mnemonic(_t('_Save as...'));
+    $$self{_WINDOWPCC}{btnSaveAsFile}->set_tooltip_text(_t('Save as a text file'));
     $$self{_WINDOWPCC}{btnSaveAsFile}->set_image(PACIcons::icon_image('save_as','document-save-as'));
     $$self{_WINDOWPCC}{btnSaveAsFile}->set('can_focus', 0);
     $hbTextBtn->pack_start($$self{_WINDOWPCC}{btnSaveAsFile}, 0, 0, 5);
@@ -309,8 +309,8 @@ sub _initGUI {
 
     $hbTextBtn->pack_start(Gtk3::VSeparator->new, 0, 1, 0);
 
-    $$self{_WINDOWPCC}{btnClearFile} = Gtk3::Button->new_with_mnemonic('Clea_r');
-    $$self{_WINDOWPCC}{btnClearFile}->set_tooltip_text('Clear out all the data from the edit box');
+    $$self{_WINDOWPCC}{btnClearFile} = Gtk3::Button->new_with_mnemonic(_t('Clea_r'));
+    $$self{_WINDOWPCC}{btnClearFile}->set_tooltip_text(_t('Clear out all the data from the edit box'));
     $$self{_WINDOWPCC}{btnClearFile}->set_image(PACIcons::icon_image('delete','edit-clear'));
     $$self{_WINDOWPCC}{btnClearFile}->set('can_focus', 0);
     $hbTextBtn->pack_start($$self{_WINDOWPCC}{btnClearFile}, 0, 0, 5);
@@ -351,18 +351,18 @@ sub _initGUI {
     my $hbbox0 = Gtk3::HBox->new(1, 0);
     $$self{_WINDOWPCC}{frameExec}->add($hbbox0);
 
-    $$self{_WINDOWPCC}{btnAll} = Gtk3::Button->new_with_mnemonic('A_ll');
-    $$self{_WINDOWPCC}{btnAll}->set_tooltip_text('Send the *all* the text to cluster (<Ctrl><INTRO>)');
+    $$self{_WINDOWPCC}{btnAll} = Gtk3::Button->new_with_mnemonic(_t('A_ll'));
+    $$self{_WINDOWPCC}{btnAll}->set_tooltip_text(_t('Send the *all* the text to cluster (<Ctrl><INTRO>)'));
     $$self{_WINDOWPCC}{btnAll}->set_image(PACIcons::icon_image('exec_run','media-playback-start'));
     $$self{_WINDOWPCC}{btnAll}->set('can_focus', 0);
     $hbbox0->pack_start($$self{_WINDOWPCC}{btnAll}, 0, 1, 0);
-    $$self{_WINDOWPCC}{btnBlock} = Gtk3::Button->new_with_mnemonic('_Block');
-    $$self{_WINDOWPCC}{btnBlock}->set_tooltip_text('Send current *block* text (that separated with blank lines up and down from the cursor position) to cluster (<Alt><INTRO>)');
+    $$self{_WINDOWPCC}{btnBlock} = Gtk3::Button->new_with_mnemonic(_t('_Block'));
+    $$self{_WINDOWPCC}{btnBlock}->set_tooltip_text(_t('Send current *block* text (that separated with blank lines up and down from the cursor position) to cluster (<Alt><INTRO>)'));
     $$self{_WINDOWPCC}{btnBlock}->set_image(PACIcons::icon_image('edit','format-indent-more'));
     $$self{_WINDOWPCC}{btnBlock}->set('can_focus', 0);
     $hbbox0->pack_start($$self{_WINDOWPCC}{btnBlock}, 0, 1, 0);
-    $$self{_WINDOWPCC}{btnSelection} = Gtk3::Button->new_with_mnemonic('_Selection');
-    $$self{_WINDOWPCC}{btnSelection}->set_tooltip_text('Send the *selected* text to cluster');
+    $$self{_WINDOWPCC}{btnSelection} = Gtk3::Button->new_with_mnemonic(_t('_Selection'));
+    $$self{_WINDOWPCC}{btnSelection}->set_tooltip_text(_t('Send the *selected* text to cluster'));
     $$self{_WINDOWPCC}{btnSelection}->set_image(PACIcons::icon_image('selection','edit-select-all'));
     $$self{_WINDOWPCC}{btnSelection}->set('can_focus', 0);
     $hbbox0->pack_start($$self{_WINDOWPCC}{btnSelection}, 0, 1, 0);
@@ -384,17 +384,17 @@ sub _initGUI {
     $$self{_WINDOWPCC}{btnClusterAdmin} = Gtk3::Button->new_with_mnemonic(_t('Cl_usters'));
     $$self{_WINDOWPCC}{btnClusterAdmin}->set('can_focus', 0);
     $$self{_WINDOWPCC}{btnClusterAdmin}->set_image(PACIcons::icon_image('cluster','applications-system'));
-    $$self{_WINDOWPCC}{btnSeparate} = Gtk3::Button->new_with_mnemonic('_Explode');
+    $$self{_WINDOWPCC}{btnSeparate} = Gtk3::Button->new_with_mnemonic(_t('_Explode'));
     $$self{_WINDOWPCC}{btnSeparate}->set('can_focus', 0);
-    $$self{_WINDOWPCC}{btnSeparate}->set_tooltip_text("Separate and resize clustered windows to fit screen");
+    $$self{_WINDOWPCC}{btnSeparate}->set_tooltip_text(_t("Separate and resize clustered windows to fit screen"));
     $$self{_WINDOWPCC}{btnSeparate}->set_image(PACIcons::icon_image('execute','view-fullscreen'));
-    $$self{_WINDOWPCC}{btnReTab} = Gtk3::Button->new_with_mnemonic('Re_Tab');
+    $$self{_WINDOWPCC}{btnReTab} = Gtk3::Button->new_with_mnemonic(_t('Re_Tab'));
     $$self{_WINDOWPCC}{btnReTab}->set('can_focus', 0);
-    $$self{_WINDOWPCC}{btnReTab}->set_tooltip_text("Put every independent connection window in PAC's main TAB");
+    $$self{_WINDOWPCC}{btnReTab}->set_tooltip_text(_t("Put every independent connection window in PAC's main TAB"));
     $$self{_WINDOWPCC}{btnReTab}->set_image(PACIcons::icon_image('close','view-restore'));
-    $$self{_WINDOWPCC}{btnShowPipe} = Gtk3::Button->new_with_mnemonic('_Piped Output');
+    $$self{_WINDOWPCC}{btnShowPipe} = Gtk3::Button->new_with_mnemonic(_t('_Piped Output'));
     $$self{_WINDOWPCC}{btnShowPipe}->set('can_focus', 0);
-    $$self{_WINDOWPCC}{btnShowPipe}->set_tooltip_text("Show the window with the locally piped data");
+    $$self{_WINDOWPCC}{btnShowPipe}->set_tooltip_text(_t("Show the window with the locally piped data"));
     $$self{_WINDOWPCC}{btnShowPipe}->set_image(PACIcons::icon_image('treelist','view-list'));
     $hbbox1->set_layout('GTK_BUTTONBOX_EDGE');
     $hbbox1->add($$self{_WINDOWPCC}{btnShowPipe});
@@ -711,11 +711,11 @@ sub _setupCallbacks {
 
     $$self{_WINDOWPCC}{btnLoadFile}->signal_connect('clicked' => sub {
         my $choose = Gtk3::FileChooserDialog->new(
-            "$APPNAME (v.$APPVERSION) Choose a text file to load",
+            sprintf(_t('%s (v.%s) Choose a text file to load'), $APPNAME, $APPVERSION),
             $$self{_WINDOWPCC}{main},
             'GTK_FILE_CHOOSER_ACTION_OPEN',
-            'Open' , 'GTK_RESPONSE_ACCEPT',
-            'Cancel' , 'GTK_RESPONSE_CANCEL',
+            _t('Open') , 'GTK_RESPONSE_ACCEPT',
+            _t('Cancel') , 'GTK_RESPONSE_CANCEL',
         );
         $choose->set_current_folder($ENV{'HOME'} // '/tmp');
 
@@ -764,11 +764,11 @@ sub _setupCallbacks {
 
     $$self{_WINDOWPCC}{btnSaveAsFile}->signal_connect('clicked' => sub {
         my $choose = Gtk3::FileChooserDialog->new(
-            "$APPNAME (v.$APPVERSION) Choose a file to save",
+            sprintf(_t('%s (v.%s) Choose a file to save'), $APPNAME, $APPVERSION),
             $$self{_WINDOWPCC}{main},
             'GTK_FILE_CHOOSER_ACTION_OPEN',
-            'Save' , 'GTK_RESPONSE_ACCEPT',
-            'Cancel' , 'GTK_RESPONSE_CANCEL',
+            _t('Save') , 'GTK_RESPONSE_ACCEPT',
+            _t('Cancel') , 'GTK_RESPONSE_CANCEL',
         );
         $choose->set_do_overwrite_confirmation(1);
         $choose->set_current_folder($ENV{'HOME'} // '/tmp');

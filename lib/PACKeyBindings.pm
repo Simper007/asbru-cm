@@ -292,24 +292,24 @@ sub HotKeyIsFree {
         return (0, "window, keymask : are required");
     }
     if ($$hk{$window}{$keymask}) {
-        return (0, "<i>$keymask</i> already assigned to <b>hotkey</b>\n\n$$hk{$window}{$keymask}[2]");
+        return (0, sprintf(_t("<i>%s</i> already assigned to <b>hotkey</b>\n\n%s"), $keymask, _t($$hk{$window}{$keymask}[2])));
     }
     if ($uuid && $$hk{$uuid}{$window}{$keymask}) {
-        return (0, "<i>$keymask</i> already assigned to <b>hotkey</b>\n\n$$hk{$window}{$keymask}[2]");
+        return (0, sprintf(_t("<i>%s</i> already assigned to <b>hotkey</b>\n\n%s"), $keymask, _t($$hk{$window}{$keymask}[2])));
     }
     if ($hotkey_only) {
         return (1, '');
     }
     # Full check other windows
     if ($$cfg{$window}{$keymask}) {
-        return (0, "<i>$keymask</i> already assigned to <b>$$cfg{$window}{$keymask}[0]</b>\n\n$$cfg{$window}{$keymask}[2]");
+        return (0, sprintf(_t("<i>%s</i> already assigned to <b>%s</b>\n\n%s"), $keymask, _t($$cfg{$window}{$keymask}[0]), _t($$cfg{$window}{$keymask}[2])));
     }
     foreach my $w (sort keys %$cfg) {
         if ($w eq $window) {
             next;
         }
         if ($$cfg{$w}{$keymask}) {
-            return (0, "<i>$keymask</i> already assigned to <b>$$cfg{$w}{$keymask}[0]</b>\n\n$$cfg{$w}{$keymask}[2]");
+            return (0, sprintf(_t("<i>%s</i> already assigned to <b>%s</b>\n\n%s"), $keymask, _t($$cfg{$w}{$keymask}[0]), _t($$cfg{$w}{$keymask}[2])));
         }
     }
     return (1, '');
@@ -344,7 +344,7 @@ sub update {
             if ($kb =~ /^undef-/) {
                 $kb = '';
             }
-            push(@{$$self{frame}{keylist}{'data'}}, {value => ["<b>$$wk{$k}[0]</b>", $$wk{$k}[2], $self->stringifyKeybind($kb), $$wk{$k}[1], $w], children => []});
+            push(@{$$self{frame}{keylist}{'data'}}, {value => ["<b>" . _t($$wk{$k}[0]) . "</b>", _t($$wk{$k}[2]), $self->stringifyKeybind($kb), $$wk{$k}[1], $w], children => []});
         }
     }
 }
@@ -633,7 +633,7 @@ sub _updateKeyBinding {
     }
 
     if ($$cfg{$window}{$keynew}) {
-        _wMessage($self->{parent}, sprintf(_t("<i>%s</i> already in use by\n\n<b>%s</b> : %s"), $keynew, $$cfg{$window}{$keynew}[0], $$cfg{$window}{$keynew}[2]));
+        _wMessage($self->{parent}, sprintf(_t("<i>%s</i> already in use by\n\n<b>%s</b> : %s"), $keynew, _t($$cfg{$window}{$keynew}[0]), _t($$cfg{$window}{$keynew}[2])));
         return 0;
     } elsif (!$undef) {
         my ($free, $msg) = $self->HotKeyIsFree('terminal', $keynew, '', 1);
@@ -656,11 +656,11 @@ sub _updateKeyBinding {
                 }
 
                 if ($w lt $window) {
-                    $warning = "This keybind will not be available when <b>$$cfg{$w}{$keynew}[0]</b> is visible.";
+                    $warning = sprintf(_t("This keybind will not be available when <b>%s</b> is visible."), _t($$cfg{$w}{$keynew}[0]));
                 } else {
-                    $warning = "This keybind will not be available for window <b>$$cfg{$w}{$keynew}[0]</b>\nwhen <b>$other</b> is visible.";
+                    $warning = sprintf(_t("This keybind will not be available for window <b>%s</b>\nwhen <b>%s</b> is visible."), _t($$cfg{$w}{$keynew}[0]), _t($other));
                 }
-                _wMessage($self->{parent}, sprintf(_t("<i>%s</i> used in\n\n<b>%s</b> : %s"), $self->stringifyKeybind($keynew), $$cfg{$w}{$keynew}[0], $$cfg{$w}{$keynew}[2]) . "\n\n$warning");
+                _wMessage($self->{parent}, sprintf(_t("<i>%s</i> used in\n\n<b>%s</b> : %s"), $self->stringifyKeybind($keynew), _t($$cfg{$w}{$keynew}[0]), _t($$cfg{$w}{$keynew}[2])) . "\n\n$warning");
             }
         }
     }

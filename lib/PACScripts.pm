@@ -406,7 +406,7 @@ sub _initGUI {
 
             my $hboxaux = Gtk3::HBox->new(0, 0);
             $$self{_WINDOWSCRIPTS}{gui}{vbox}->pack_start($hboxaux, 0, 1, 0);
-            $hboxaux->pack_start(PACUtils::_createBanner('asbru-scripts-manager.svg', 'Scripts Manager'), 1, 1, 0);
+            $hboxaux->pack_start(PACUtils::_createBanner('asbru-scripts-manager.svg', _t('Scripts Manager')), 1, 1, 0);
 
             # Create an hpane
             $$self{_WINDOWSCRIPTS}{gui}{hpane} = Gtk3::HPaned->new;
@@ -435,7 +435,7 @@ sub _initGUI {
                     # PAC Script Editor
 
                     my $tablbl = Gtk3::HBox->new(0, 0);
-                    $tablbl->pack_start(Gtk3::Label->new(' Script Editor '), 1, 1, 0);
+                    $tablbl->pack_start(Gtk3::Label->new(_t(' Script Editor ')), 1, 1, 0);
                     $tablbl->pack_start(PACIcons::icon_image('scripts','text-x-script'), 0, 1, 0);
                     $tablbl->show_all;
 
@@ -536,7 +536,7 @@ sub _initGUI {
                     # PAC Script Help
 
                     my $tablbl2 = Gtk3::HBox->new(0, 0);
-                    $tablbl2->pack_start(Gtk3::Label->new(' Ásbrú Script Help '), 1, 1, 0);
+                    $tablbl2->pack_start(Gtk3::Label->new(_t(' Ásbrú Script Help ')), 1, 1, 0);
                     $tablbl2->pack_start(PACIcons::icon_image('help_link','help-browser'), 0, 1, 0);
                     $tablbl2->show_all;
 
@@ -591,7 +591,7 @@ sub _initGUI {
             $$self{_WINDOWSCRIPTS}{gui}{vbox}->pack_start($$self{_WINDOWSCRIPTS}{gui}{btnbox}, 0, 1, 0);
 
                 # Put a 'execute' button
-                $$self{_WINDOWSCRIPTS}{gui}{btnexec} = Gtk3::Button->new('E_xecute');
+                $$self{_WINDOWSCRIPTS}{gui}{btnexec} = Gtk3::Button->new(_t('E_xecute'));
                 $$self{_WINDOWSCRIPTS}{gui}{btnexec}->set_image(PACIcons::icon_image('exec_run','media-playback-start'));
                 $$self{_WINDOWSCRIPTS}{gui}{btnexec}->set('can_focus', 0);
                 $$self{_WINDOWSCRIPTS}{gui}{btnbox}->pack_start($$self{_WINDOWSCRIPTS}{gui}{btnexec}, 1, 1, 0);
@@ -1096,11 +1096,11 @@ All $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is exec
     });
     $$self{_WINDOWSCRIPTS}{gui}{btnimport}->signal_connect('clicked' => sub {
         my $choose = Gtk3::FileChooserDialog->new(
-            "$APPNAME (v.$APPVERSION) Choose a text file to Import",
+            sprintf(_t('%s (v.%s) Choose a text file to Import'), $APPNAME, $APPVERSION),
             $$self{_WINDOWSCRIPTS}{main},
             'GTK_FILE_CHOOSER_ACTION_OPEN',
-            'Open' , 'GTK_RESPONSE_ACCEPT',
-            'Cancel' , 'GTK_RESPONSE_CANCEL',
+            _t('Open') , 'GTK_RESPONSE_ACCEPT',
+            _t('Cancel') , 'GTK_RESPONSE_CANCEL',
         );
         $choose->set_current_folder($ENV{'HOME'} // '/tmp');
         $choose->set_select_multiple(1);

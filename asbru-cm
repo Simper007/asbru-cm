@@ -132,7 +132,7 @@ our $CFG_FILE_OLD   = "pac.yml";
 our $CFG_FILE       = "$CFG_DIR/$CFG_FILE_NAME";
 our $BACKUP_DIR     = "bak";
 our $APP_NAME       = PACUtils::_appName();
-our $ASBRU_LANG     = 'en_US.UTF-8'; # no i18n support yet
+our $ASBRU_LANG     = 'en_US.UTF-8'; # forced LANG for child processes; the GUI uses the user's locale
 our $ASBRU;
 our $VERBOSE        = 0;
 # END: Define GLOBAL variables

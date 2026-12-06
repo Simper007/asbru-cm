@@ -220,9 +220,17 @@ sub create_box {
     return $box;
 }
 
+# Translate widget text if gettext support is available (see PACUtils::_t).
+sub _compat_t {
+    my $text = shift;
+    return $text if !defined $text;
+    return defined(&PACUtils::_t) ? PACUtils::_t($text) : $text;
+}
+
 # Button creation
 sub create_button {
     my ($label) = @_;
+    $label = _compat_t($label) if defined $label;
     
     my $button;
     if ($GTK_VERSION >= 4) {
@@ -245,6 +253,7 @@ sub create_button {
 # ToggleButton creation
 sub create_toggle_button {
     my ($label) = @_;
+    $label = _compat_t($label) if defined $label;
     
     my $button;
     if ($GTK_VERSION >= 4) {
@@ -264,6 +273,7 @@ sub create_toggle_button {
 # Label creation
 sub create_label {
     my ($text) = @_;
+    $text = _compat_t($text) if defined $text;
     
     my $label;
     if ($GTK_VERSION >= 4) {
@@ -371,6 +381,7 @@ sub create_paned {
 # Frame creation
 sub create_frame {
     my ($label) = @_;
+    $label = _compat_t($label) if defined $label;
     
     my $frame;
     if ($GTK_VERSION >= 4) {
@@ -431,6 +442,7 @@ sub create_menu {
 # MenuItem creation
 sub create_menu_item {
     my ($label) = @_;
+    $label = _compat_t($label) if defined $label;
     
     my $menu_item;
     if ($GTK_VERSION >= 4) {
@@ -450,6 +462,7 @@ sub create_menu_item {
 # CheckButton creation
 sub create_check_button {
     my ($label) = @_;
+    $label = _compat_t($label) if defined $label;
     
     my $check_button;
     if ($GTK_VERSION >= 4) {
@@ -464,6 +477,7 @@ sub create_check_button {
 # RadioButton creation
 sub create_radio_button {
     my ($group, $label) = @_;
+    $label = _compat_t($label) if defined $label;
     
     my $radio_button;
     if ($GTK_VERSION >= 4) {

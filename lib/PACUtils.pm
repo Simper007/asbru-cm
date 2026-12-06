@@ -36,7 +36,7 @@ use warnings;
 
 use FindBin qw ($RealBin $Bin $Script);
 use File::Basename;
-use POSIX qw (strftime);
+use POSIX qw (strftime setlocale LC_ALL);
 use PACConfigData qw(clone_data serialize_data deserialize_data);
 use Storable qw (freeze thaw dclone);
 use PACCryptoCompat;
@@ -423,6 +423,9 @@ our $HAS_GETTEXT = eval { require Locale::gettext; 1 } // 0;
 if ($HAS_GETTEXT) {
     Locale::gettext::bindtextdomain($TEXT_DOMAIN, $LOCALE_DIR);
     Locale::gettext::bind_textdomain_codeset($TEXT_DOMAIN, 'UTF-8');
+    # Activate the user's locale now: asbru-cm overrides LANG for its child
+    # processes, which would otherwise leave the interface in English.
+    setlocale(LC_ALL, '');
 }
 
 # END: Define GLOBAL CLASS variables
@@ -480,7 +483,7 @@ sub __text {
 
 sub _splash {
     my $show = shift;
-    my $txt = shift // (emoji('🚀 ') . "<b>Starting $APPNAME (v$APPVERSION)...</b>" . emoji(' ✨'));
+    my $txt = shift // (emoji('🚀 ') . '<b>' . sprintf(_t('Starting %s (v%s)...'), $APPNAME, $APPVERSION) . '</b>' . emoji(' ✨'));
     my $partial = shift // 0;
     my $total = shift // 1;
 
@@ -1766,7 +1769,7 @@ sub _wEnterValue {
     }
     # Create the dialog window,
     $w{window}{data} = Gtk3::Dialog->new_with_buttons("$APPNAME : Enter data", $parent, 'modal');
-    my $btn_cancel = Gtk3::Button->new(); $btn_cancel->set_image(_createIcon('window-close-symbolic','gtk-cancel')); $btn_cancel->set_always_show_image(1); $btn_cancel->set_label('Cancel'); my $btn_ok = Gtk3::Button->new(); $btn_ok->set_image(_createIcon('emblem-ok-symbolic','gtk-ok')); $btn_ok->set_always_show_image(1); $btn_ok->set_label('OK'); $w{window}{data}->add_action_widget($btn_cancel,'cancel'); $w{window}{data}->add_action_widget($btn_ok,'ok');
+    my $btn_cancel = Gtk3::Button->new(); $btn_cancel->set_image(_createIcon('window-close-symbolic','gtk-cancel')); $btn_cancel->set_always_show_image(1); $btn_cancel->set_label(_t('Cancel')); my $btn_ok = Gtk3::Button->new(); $btn_ok->set_image(_createIcon('emblem-ok-symbolic','gtk-ok')); $btn_ok->set_always_show_image(1); $btn_ok->set_label(_t('OK')); $w{window}{data}->add_action_widget($btn_cancel,'cancel'); $w{window}{data}->add_action_widget($btn_ok,'ok');
     # and setup some dialog properties.
     $w{window}{data}->set_decorated(0);
     $w{window}{data}->get_style_context()->add_class('w-entervalue');
@@ -1874,7 +1877,7 @@ sub _wAddRenameNode {
 
     # Create the dialog window,
     $w{window}{data} = Gtk3::Dialog->new_with_buttons("$APPNAME : Enter data", $PACMain::FUNCS{_MAIN}{_GUI}{main}, 'modal');
-    my $btn_cancel2 = Gtk3::Button->new(); $btn_cancel2->set_image(_createIcon('window-close-symbolic','gtk-cancel')); $btn_cancel2->set_always_show_image(1); $btn_cancel2->set_label('Cancel'); my $btn_ok2 = Gtk3::Button->new(); $btn_ok2->set_image(_createIcon('emblem-ok-symbolic','gtk-ok')); $btn_ok2->set_always_show_image(1); $btn_ok2->set_label('OK'); $w{window}{data}->add_action_widget($btn_cancel2,'cancel'); $w{window}{data}->add_action_widget($btn_ok2,'ok');
+    my $btn_cancel2 = Gtk3::Button->new(); $btn_cancel2->set_image(_createIcon('window-close-symbolic','gtk-cancel')); $btn_cancel2->set_always_show_image(1); $btn_cancel2->set_label(_t('Cancel')); my $btn_ok2 = Gtk3::Button->new(); $btn_ok2->set_image(_createIcon('emblem-ok-symbolic','gtk-ok')); $btn_ok2->set_always_show_image(1); $btn_ok2->set_label(_t('OK')); $w{window}{data}->add_action_widget($btn_cancel2,'cancel'); $w{window}{data}->add_action_widget($btn_ok2,'ok');
     # and setup some dialog properties.
     $w{window}{data}->set_decorated(0);
     $w{window}{data}->get_style_context()->add_class('w-renamenode');
@@ -2119,7 +2122,7 @@ sub _wMessage {
     }
 
     if ($modal) {
-        my $btn_ok = Gtk3::Button->new(); $btn_ok->set_image(_createIcon('emblem-ok-symbolic','gtk-ok')); $btn_ok->set_always_show_image(1); $btn_ok->set_label('OK'); $windowConfirm->add_action_widget($btn_ok,'ok');
+        my $btn_ok = Gtk3::Button->new(); $btn_ok->set_image(_createIcon('emblem-ok-symbolic','gtk-ok')); $btn_ok->set_always_show_image(1); $btn_ok->set_label(_t('OK')); $windowConfirm->add_action_widget($btn_ok,'ok');
         $windowConfirm->show_all();
         my $close = $windowConfirm->run();
         $windowConfirm->destroy();
@@ -2223,7 +2226,7 @@ sub _wConfirm {
     $windowConfirm->set_decorated(0);
     $windowConfirm->get_style_context()->add_class('w-confirm');
     $windowConfirm->set_markup($msg);
-    my $btn_no = Gtk3::Button->new(); $btn_no->set_image(_createIcon('window-close-symbolic','gtk-cancel')); $btn_no->set_always_show_image(1); $btn_no->set_label('No'); my $btn_yes = Gtk3::Button->new(); $btn_yes->set_image(_createIcon('emblem-ok-symbolic','gtk-ok')); $btn_yes->set_always_show_image(1); $btn_yes->set_label('Yes'); $windowConfirm->add_action_widget($btn_no,'no'); $windowConfirm->add_action_widget($btn_yes,'yes');
+    my $btn_no = Gtk3::Button->new(); $btn_no->set_image(_createIcon('window-close-symbolic','gtk-cancel')); $btn_no->set_always_show_image(1); $btn_no->set_label(_t('No')); my $btn_yes = Gtk3::Button->new(); $btn_yes->set_image(_createIcon('emblem-ok-symbolic','gtk-ok')); $btn_yes->set_always_show_image(1); $btn_yes->set_label(_t('Yes')); $windowConfirm->add_action_widget($btn_no,'no'); $windowConfirm->add_action_widget($btn_yes,'yes');
     $windowConfirm->set_icon_name('asbru-app-big');
     $windowConfirm->set_title(_t('Confirm action') . " : $APPNAME");
     $windowConfirm->set_default_response($default);
@@ -2253,7 +2256,7 @@ sub _wYesNoCancel {
     $windowConfirm->set_decorated(0);
     $windowConfirm->get_style_context()->add_class('w-confirm');
     $windowConfirm->set_markup($msg);
-    my $btn_cancel = Gtk3::Button->new(); $btn_cancel->set_image(_createIcon('window-close-symbolic','gtk-cancel')); $btn_cancel->set_always_show_image(1); $btn_cancel->set_label('Cancel'); my $btn_no = Gtk3::Button->new(); $btn_no->set_image(_createIcon('window-close-symbolic','gtk-no')); $btn_no->set_always_show_image(1); $btn_no->set_label('No'); my $btn_yes = Gtk3::Button->new(); $btn_yes->set_image(_createIcon('emblem-ok-symbolic','gtk-yes')); $btn_yes->set_always_show_image(1); $btn_yes->set_label('Yes'); $windowConfirm->add_action_widget($btn_cancel,'cancel'); $windowConfirm->add_action_widget($btn_no,'no'); $windowConfirm->add_action_widget($btn_yes,'yes');
+    my $btn_cancel = Gtk3::Button->new(); $btn_cancel->set_image(_createIcon('window-close-symbolic','gtk-cancel')); $btn_cancel->set_always_show_image(1); $btn_cancel->set_label(_t('Cancel')); my $btn_no = Gtk3::Button->new(); $btn_no->set_image(_createIcon('window-close-symbolic','gtk-no')); $btn_no->set_always_show_image(1); $btn_no->set_label(_t('No')); my $btn_yes = Gtk3::Button->new(); $btn_yes->set_image(_createIcon('emblem-ok-symbolic','gtk-yes')); $btn_yes->set_always_show_image(1); $btn_yes->set_label(_t('Yes')); $windowConfirm->add_action_widget($btn_cancel,'cancel'); $windowConfirm->add_action_widget($btn_no,'no'); $windowConfirm->add_action_widget($btn_yes,'yes');
     $windowConfirm->set_icon_name('asbru-app-big');
     $windowConfirm->set_title(_t('Confirm action') . " : $APPNAME");
 
@@ -3351,8 +3354,8 @@ sub _wakeOnLan {
     my %w;
 
     # Create the dialog window,
-    $w{window}{data} = Gtk3::Dialog->new_with_buttons("$APPNAME (v$APPVERSION) : Wake On LAN", undef, 'modal');
-    my $btn_cancel3 = Gtk3::Button->new(); $btn_cancel3->set_image(_createIcon('window-close-symbolic','gtk-cancel')); $btn_cancel3->set_always_show_image(1); $btn_cancel3->set_label('Cancel'); my $btn_ok3 = Gtk3::Button->new(); $btn_ok3->set_image(_createIcon('emblem-ok-symbolic','gtk-ok')); $btn_ok3->set_always_show_image(1); $btn_ok3->set_label('OK'); $w{window}{data}->add_action_widget($btn_cancel3,'cancel'); $w{window}{data}->add_action_widget($btn_ok3,'ok');
+    $w{window}{data} = Gtk3::Dialog->new_with_buttons("$APPNAME (v$APPVERSION) : " . _t('Wake On LAN'), undef, 'modal');
+    my $btn_cancel3 = Gtk3::Button->new(); $btn_cancel3->set_image(_createIcon('window-close-symbolic','gtk-cancel')); $btn_cancel3->set_always_show_image(1); $btn_cancel3->set_label(_t('Cancel')); my $btn_ok3 = Gtk3::Button->new(); $btn_ok3->set_image(_createIcon('emblem-ok-symbolic','gtk-ok')); $btn_ok3->set_always_show_image(1); $btn_ok3->set_label(_t('OK')); $w{window}{data}->add_action_widget($btn_cancel3,'cancel'); $w{window}{data}->add_action_widget($btn_ok3,'ok');
     # and setup some dialog properties.
     $w{window}{data}->set_default_response('ok');
     $w{window}{data}->set_position('center');
@@ -3362,7 +3365,7 @@ sub _wakeOnLan {
     $w{window}{data}->set_transient_for($PACMain::FUNCS{_MAIN}{_GUI}{main});
 
     # Banner
-    $w{window}{gui}{banner} = PACUtils::_createBanner('asbru-wol.svg', 'Wake On LAN');
+    $w{window}{gui}{banner} = PACUtils::_createBanner('asbru-wol.svg', _t('Wake On LAN'));
     $w{window}{data}->get_content_area->pack_start($w{window}{gui}{banner}, 0, 1, 0);
 
     # Create an HBox to contain a picture and a label

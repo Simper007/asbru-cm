@@ -318,8 +318,8 @@ sub _buildPrePost {
 
         # Populate with <CMD:*> special string
         push(@menu_items, {
-            label => 'Use a command output as value',
-            tooltip => 'The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value',
+            label => _t('Use a command output as value'),
+            tooltip => _t('The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value'),
             logical_icon => 'execute_action', stockicon => 'gtk-execute',
             code => sub {
                 my $pos = $w{command}->get_property('cursor_position');
